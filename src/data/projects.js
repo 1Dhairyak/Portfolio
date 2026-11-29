@@ -38,6 +38,17 @@
     icon: "⚔️",
   },
   {
+    id: 8,
+    title: "Lyric Constellation",
+    description: "Turns whatever plays on Spotify, YouTube Music or YouTube into full-screen, time-synced animated lyrics. Reads the song from Windows media controls; Whisper learns word-level timing offline.",
+    tags: ["Python", "JavaScript", "Whisper", "Windows", "Android"],
+    repo: "https://github.com/1Dhairyak/Spotify-YouTube-music-visualizer-software",
+    demo: "https://github.com/1Dhairyak/Spotify-YouTube-music-visualizer-software/releases/latest",
+    image: "https://raw.githubusercontent.com/1Dhairyak/Spotify-YouTube-music-visualizer-software/main/docs/demo.gif",
+    color: "#1a0a1a",
+    icon: "🎵",
+  },
+  {
     id: 5,
     title: "BallKnowledge",
     description: "Sports trivia knowledge app with clean UI and real-time Q&A flow.",
