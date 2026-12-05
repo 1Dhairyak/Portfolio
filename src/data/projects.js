@@ -49,6 +49,15 @@
     icon: "🎵",
   },
   {
+    id: 9,
+    title: "Luna AI",
+    description: "Voice-first personal AI assistant for Windows. Say \"Hey Luna\", type in a Spotlight-style popup, or hold Right Ctrl to dictate into any app. Tool-calling agent on local Ollama or the Claude API: web search, screen reading, tasks, memory, WhatsApp.",
+    tags: ["Python", "Ollama", "Claude API", "Whisper", "Windows"],
+    repo: "https://github.com/1Dhairyak/Luna-AI",
+    color: "#0a0a24",
+    icon: "🌙",
+  },
+  {
     id: 5,
     title: "BallKnowledge",
     description: "Sports trivia knowledge app with clean UI and real-time Q&A flow.",
