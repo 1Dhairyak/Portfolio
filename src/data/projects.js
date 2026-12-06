@@ -64,17 +64,6 @@
     icon: "🏀",
   },
   {
-    id: 6,
-    title: "ExpenseGuard AI",
-    description: "AI-powered expense tracker with intelligent categorization and Streamlit interface.",
-    tags: ["Python", "Streamlit", "AI"],
-    repo: "https://github.com/1Dhairyak/expenseguard",
-    demo: "https://expenseguard-ai.streamlit.app",
-    image: "/projects/proj-expenseguard.png",
-    color: "#1a1200",
-    icon: "💰",
-  },
-  {
     id: 7,
     title: "Serenity",
     description: "Mental wellness companion app with calming UI and backend API.",
