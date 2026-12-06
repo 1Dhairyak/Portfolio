@@ -11,13 +11,29 @@ export default function AboutMe() {
         <div className="grid md:grid-cols-2 gap-16 items-start">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <p className="text-accent font-mono text-sm mb-2">Hey There!</p>
-            <h3 className="text-white font-bold text-2xl mb-5 font-sans leading-snug">I am Dhairya, a Backend and Cloud Engineer and Full Stack Developer.</h3>
+            <h3 className="text-white font-bold text-2xl mb-5 font-sans leading-snug">I am Dhairya, a Backend & AI Engineer who builds things that actually run in production.</h3>
             <p className="text-white/60 leading-relaxed mb-4 font-sans">
-              4th-year Computer Science Engineering student at LPU, specializing in Cloud Computing — originally from <span className="text-accent font-semibold">Patna, Bihar</span>. I build production-grade Java Spring Boot backends with microservice architecture, JWT security, Redis caching, and PostgreSQL — paired with React frontends that are fast, animated, and actually shipped.
+              I graduated with a B.Tech in Computer Science Engineering from <span className="text-accent font-semibold">Lovely Professional University</span> (2022–2026), and I'm originally from <span className="text-accent font-semibold">Patna, Bihar</span>. Today I work as an <span className="text-accent font-semibold">AI Automation Engineer at GigaCore Energy</span>, building Python pipelines where Claude, Gemini and ChatGPT do real work: AI-generated pitch decks gated by multi-model review, a Selenium social-media publishing bot, and outreach and hiring automations.
+            </p>
+            <p className="text-white/60 leading-relaxed mb-4 font-sans">
+              On the backend I build Java Spring Boot services: microservices behind an API gateway, JWT auth with Spring Security, Redis caching, PostgreSQL, and Testcontainers integration tests with 85%+ coverage. On the AI side I build tool-calling agents that switch between local Ollama models and the Claude API, text-to-SQL agents with validated output, and real-time voice pipelines with Whisper and streaming TTS.
             </p>
             <p className="text-white/60 leading-relaxed font-sans">
-              I have deployed 8+ full-stack projects to Vercel and Render, solved real engineering problems from rate limiters to Testcontainers integration tests. I care about clean code, correct architecture, and not shipping bugs to production.
+              I have shipped 10+ projects to Vercel, Render and Railway, including Windows and Android releases. I care about clean code, correct architecture, and not shipping bugs to production.
             </p>
+            <div className="grid grid-cols-2 gap-3 mt-8">
+              {[
+                ["🎓", "Education", "B.Tech CSE, LPU · 2026"],
+                ["💼", "Currently", "AI Automation Engineer @ GigaCore"],
+                ["📍", "Based in", "India · open to relocation"],
+                ["🚀", "Shipped", "10+ projects in production"],
+              ].map(([icon, label, value]) => (
+                <div key={label} className="p-4 rounded-xl border border-white/5 bg-card">
+                  <p className="text-accent font-mono text-xs mb-1">{icon} {label}</p>
+                  <p className="text-white/80 text-sm font-sans">{value}</p>
+                </div>
+              ))}
+            </div>
             <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }} className="inline-flex items-center gap-2 mt-8 border border-accent text-accent px-6 py-2.5 rounded-full font-mono text-sm hover:bg-accent-fill hover:text-on-accent transition-colors duration-200">
               Read More →
             </a>
@@ -27,7 +43,7 @@ export default function AboutMe() {
             {Object.entries(skills).map(([category, items]) => (
               <div key={category} className="mb-6">
                 <h4 className="text-white font-bold text-lg mb-3 font-sans">
-                  {category === "cloud" ? "Cloud / DevOps" : category === "database" ? "Database" : category === "backend" ? "Back-End" : "Front-End"}
+                  {category}
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {items.map((skill) => (
