@@ -63,15 +63,4 @@
     color: "#0a1a0a",
     icon: "🏀",
   },
-  {
-    id: 7,
-    title: "Serenity",
-    description: "Mental wellness companion app with calming UI and backend API.",
-    tags: ["React", "Node.js", "Vercel"],
-    repo: "https://github.com/1Dhairyak/serenity",
-    demo: "https://serenity-backend-eight.vercel.app",
-    image: "/projects/proj-serenity.png",
-    color: "#0a0a1a",
-    icon: "🧘",
-  },
 ];
