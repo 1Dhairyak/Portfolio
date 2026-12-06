@@ -11,17 +11,6 @@
     icon: "🚀",
   },
   {
-    id: 3,
-    title: "GeoScale",
-    description: "Geography quiz app with 10 random questions per session, live scoring, and full-stack deployment.",
-    tags: ["React", "Spring Boot", "PostgreSQL"],
-    repo: "https://github.com/1Dhairyak/geoscale-frontend",
-    demo: "https://geoscale-frontend.vercel.app/",
-    image: "/projects/proj-geoscale.png",
-    color: "#0f2027",
-    icon: "🌍",
-  },
-  {
     id: 4,
     title: "SearchWars",
     description: "Higher-or-lower game on real Wikipedia page views across 8 categories, with 1v1 duels and a global leaderboard.",
