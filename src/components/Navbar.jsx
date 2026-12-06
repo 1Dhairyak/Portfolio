@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
-const links = ["Home", "About", "Certificates", "Strengths", "Projects", "Contact"];
+const links = ["Home", "About", "Experience", "Certificates", "Strengths", "Projects", "Contact"];
 
 export default function Navbar() {
   const [active, setActive] = useState("Home");

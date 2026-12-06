@@ -2,6 +2,7 @@ import FloatingBg from "./components/FloatingBg";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import AboutMe from "./components/AboutMe";
+import Experience from "./components/Experience";
 import Certificates from "./components/Certificates";
 import Strengths from "./components/Strengths";
 import Projects from "./components/Projects";
@@ -20,6 +21,8 @@ export default function App() {
       <Hero />
       <Divider />
       <AboutMe />
+      <Divider />
+      <Experience />
       <Divider />
       <Certificates />
       <Divider />
