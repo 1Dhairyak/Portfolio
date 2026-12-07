@@ -11,9 +11,9 @@ export default function AboutMe() {
         <div className="grid md:grid-cols-2 gap-16 items-start">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <p className="text-accent font-mono text-sm mb-2">Hey There!</p>
-            <h3 className="text-white font-bold text-2xl mb-5 font-sans leading-snug">I am Dhairya, a Backend & AI Engineer who builds things that actually run in production.</h3>
+            <h3 className="text-white font-bold text-2xl mb-5 font-sans leading-snug">I am Dhairya, a Full-Stack & Backend Developer who builds things that actually run in production.</h3>
             <p className="text-white/60 leading-relaxed mb-4 font-sans">
-              I graduated with a B.Tech in Computer Science Engineering from <span className="text-accent font-semibold">Lovely Professional University</span> (2022–2026), and I'm originally from <span className="text-accent font-semibold">Patna, Bihar</span>. Today I work as an <span className="text-accent font-semibold">AI Automation Engineer at GigaCore Energy</span>, building Python pipelines where Claude, Gemini and ChatGPT do real work: AI-generated pitch decks gated by multi-model review, a Selenium social-media publishing bot, and outreach and hiring automations.
+              I graduated with a B.Tech in Computer Science Engineering from <span className="text-accent font-semibold">Lovely Professional University</span> (2022–2026), and I'm originally from <span className="text-accent font-semibold">Patna, Bihar</span>. Today I work as a <span className="text-accent font-semibold">Full-Stack &amp; Backend Developer at GigaCore Energy</span> (AI Automation Engineer), shipping production client websites and Python backends: a presentation-generation service on the Google Sheets, Docs and Drive APIs, data pipelines for outreach and hiring, and a multi-platform publishing service.
             </p>
             <p className="text-white/60 leading-relaxed mb-4 font-sans">
               On the backend I build Java Spring Boot services: microservices behind an API gateway, JWT auth with Spring Security, Redis caching, PostgreSQL, and Testcontainers integration tests with 85%+ coverage. On the AI side I build tool-calling agents that switch between local Ollama models and the Claude API, text-to-SQL agents with validated output, and real-time voice pipelines with Whisper and streaming TTS.
@@ -24,7 +24,7 @@ export default function AboutMe() {
             <div className="grid grid-cols-2 gap-3 mt-8">
               {[
                 ["🎓", "Education", "B.Tech CSE, LPU · 2026"],
-                ["💼", "Currently", "AI Automation Engineer @ GigaCore"],
+                ["💼", "Currently", "Full-Stack & Backend Dev @ GigaCore"],
                 ["📍", "Based in", "India · open to relocation"],
                 ["🚀", "Shipped", "10+ projects in production"],
               ].map(([icon, label, value]) => (

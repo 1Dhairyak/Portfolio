@@ -36,7 +36,7 @@ export default function Hero() {
         <motion.div initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.7, delay: 0.4 }} className="text-center md:text-left">
           <p className="font-mono text-accent text-sm mb-3 tracking-widest uppercase">Console.Log("Hello World")</p>
           <h1 className="font-sans font-extrabold text-5xl md:text-6xl text-white mb-3 leading-tight">I Am <span className="text-accent hl-name">Dhairya</span></h1>
-          <p className="text-white/60 text-lg font-sans mb-8">Cloud and Backend Engineer / Full Stack Developer</p>
+          <p className="text-white/60 text-lg font-sans mb-8">Full-Stack &amp; Backend Developer</p>
           <div className="flex gap-4 justify-center md:justify-start mb-8">
             {socials.map(({ icon, href, label }) => (
               <div key={label} className="relative group">
