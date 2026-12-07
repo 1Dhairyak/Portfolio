@@ -2,18 +2,19 @@ import { motion } from "framer-motion";
 
 const experience = [
   {
-    role: "AI Automation Engineer",
+    role: "Full-Stack & Backend Developer",
+    title: "AI Automation Engineer",
     company: "GigaCore Energy",
     location: "Remote",
     period: "Sep 2026 – Present",
     points: [
-      "Built an AI pitch-deck generation pipeline in Python: Claude builds each slide from Google Sheets config and Google Docs content, gated by a separate Claude “art director” review plus an independent ChatGPT score (80/100 minimum).",
-      "Added automated slide checks (content match, visual coverage, overflow/clipping, 1920×1080 size), locking of approved slides and change-only rebuilds to cut LLM usage; decks upload to Google Drive with a run log.",
-      "Developed a Selenium social-media publishing bot for Facebook, Instagram, LinkedIn and YouTube, with Gemini (Veo) video generation, a two-account quota fallback and block-message detection.",
-      "Built Python outreach and hiring automations: the DealOS mineral-outreach pipeline with a safe dry-run mode, plus LinkedIn, Indeed and NotebookLM automations.",
-      "Designed and shipped production client websites (verrafze.com, Lysigen Biotix) on Vercel, with Cloudflare DNS, email routing and SPF.",
+      "Designed, built and shipped production client websites end to end, including verrafze.com (multi-page corporate site) and the Lysigen Biotix site, on Vercel with a branch → review → deploy workflow, plus Cloudflare DNS, email routing and SPF.",
+      "Built a Python presentation-generation backend: reads configuration from Google Sheets and content from Google Docs, renders each slide against a design template, and publishes finished decks to Google Drive with a run log written back to the sheet.",
+      "Engineered its validation layer: automated checks for exact content match, visual coverage, overflow/clipping and 1920×1080 output, a two-model quality gate (80/100 minimum), locking of approved slides and change-only rebuilds so only edited slides regenerate.",
+      "Built Python data pipelines for outreach and hiring: the DealOS mineral-outreach pipeline (Google Sheets config, safe dry-run mode with an HTML report), plus LinkedIn, Indeed and NotebookLM integrations.",
+      "Developed a Python + Selenium publishing service for Facebook, Instagram, LinkedIn and YouTube, with Gemini (Veo) video generation, a two-account quota fallback and block-message detection.",
     ],
-    tags: ["Python", "Claude API", "Gemini", "Selenium", "Google APIs", "Vercel", "Cloudflare"],
+    tags: ["Python", "Web Development", "Google APIs", "Vercel", "Cloudflare", "Selenium", "Claude API", "Gemini"],
   },
 ];
 
@@ -45,7 +46,7 @@ export default function Experience() {
                   <span className="text-accent font-mono text-xs">{e.period}</span>
                 </div>
                 <p className="text-white/50 font-mono text-sm mb-5">
-                  @ {e.company} · {e.location}
+                  {e.title && <>{e.title} </>}@ {e.company} · {e.location}
                 </p>
                 <ul className="space-y-2.5 mb-6">
                   {e.points.map((p) => (
