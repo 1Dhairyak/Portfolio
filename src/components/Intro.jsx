@@ -24,7 +24,7 @@ function SplitText({ as: Tag = "div", className = "", children }) {
   );
 }
 
-// "Introducing Dhairyak": pick a side, the halves part, and the page burns into the chosen theme.
+// "Introducing Dhairya": pick a side, the halves part, and the page burns into the chosen theme.
 export default function Intro() {
   const [open, setOpen] = useState(true);
   const [choice, setChoice] = useState(null);
@@ -51,7 +51,7 @@ export default function Intro() {
         <motion.div
           key="intro"
           role="dialog"
-          aria-label="Introducing Dhairyak — choose a theme"
+          aria-label="Introducing Dhairya — choose a theme"
           className="fixed inset-0 z-[100] flex select-none"
           initial="hidden"
           animate="shown"
@@ -99,7 +99,7 @@ export default function Intro() {
                 gone: { opacity: 0, scale: 0.85, transition: { duration: 0.45, ease: EASE } },
               }}
             >
-              <img src={profileImg} alt="Dhairyak" className="block w-36 h-36 md:w-48 md:h-48 rounded-full object-cover object-top" />
+              <img src={profileImg} alt="Dhairya" className="block w-36 h-36 md:w-48 md:h-48 rounded-full object-cover object-top" />
             </motion.div>
 
             <motion.div
@@ -121,7 +121,7 @@ export default function Intro() {
                 }}
               >
                 <SplitText as="h1" className="font-sans font-extrabold tracking-tight leading-[1.1] text-[clamp(3rem,11vw,7.5rem)]">
-                  Dhairyak
+                  Dhairya
                 </SplitText>
               </motion.div>
             </div>
