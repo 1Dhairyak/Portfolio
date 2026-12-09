@@ -11,9 +11,11 @@ import Footer from "./components/Footer";
 import ScrollTopBtn from "./components/ScrollTopBtn";
 import Divider from "./components/Divider";
 import Intro from "./components/Intro";
+import { MotionConfig } from "framer-motion";
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="bg-surface min-h-screen text-white overflow-x-hidden">
       <Intro />
       <FloatingBg />
@@ -34,5 +36,6 @@ export default function App() {
       <Footer />
       <ScrollTopBtn />
     </div>
+    </MotionConfig>
   );
 }

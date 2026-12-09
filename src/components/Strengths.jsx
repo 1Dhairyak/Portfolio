@@ -30,9 +30,9 @@ export default function Strengths() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
+              transition={{ delay: Math.min(i, 7) * 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -6 }}
-              className="group flex flex-col items-center text-center p-8 rounded-xl border border-white/5 bg-card hover:border-accent/30 hover:bg-card-strong transition-all duration-400 cursor-default"
+              className="group flex flex-col items-center text-center p-8 rounded-xl border border-white/5 bg-card hover:border-accent/30 hover:bg-card-strong transition-colors duration-300 cursor-default"
             >
               <span className="text-4xl mb-5 group-hover:scale-110 transition-transform duration-300">
                 {s.icon}

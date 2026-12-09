@@ -143,6 +143,16 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Reduced motion: no smooth scroll, CSS animations and transitions finish instantly */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   background-color: rgb(var(--surface));
   color: rgb(var(--fg));

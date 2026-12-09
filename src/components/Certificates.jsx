@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { certificates } from "../data/certificates";
 
@@ -30,6 +30,23 @@ export default function Certificates() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selected, setSelected] = useState(null);
   const [hoveredCard, setHoveredCard] = useState(null);
+  // where the clicked card sits relative to the screen center: the modal grows out of it and shrinks back into it
+  const [origin, setOrigin] = useState({ x: 0, y: 0 });
+  const open = (cert, el) => {
+    const r = el.getBoundingClientRect();
+    setOrigin({ x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight / 2 });
+    setSelected(cert);
+  };
+
+  // modal open: Escape closes it, the page behind doesn't scroll
+  useEffect(() => {
+    if (!selected) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && setSelected(null);
+    addEventListener("keydown", onKey);
+    return () => { root.style.overflow = ""; removeEventListener("keydown", onKey); };
+  }, [selected]);
 
   // phone swipe row: which card is centered, for the "3 / 22" counter
   const rowRef = useRef(null);
@@ -193,7 +210,7 @@ export default function Certificates() {
                 initial={{ opacity: 0, y: 30, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9, y: -10 }}
-                transition={{ delay: i * 0.06, duration: 0.35, type: "spring", stiffness: 200 }}
+                transition={{ delay: Math.min(i, 7) * 0.04, duration: 0.35, type: "spring", stiffness: 200 }}
                 className="shrink-0 w-[82%] snap-center sm:w-auto bg-surface-1 border rounded-xl overflow-hidden cursor-pointer group transition-[border-color,box-shadow] duration-300"
                 style={{
                   borderColor: hoveredCard === cert.name ? cert.color + "55" : "rgb(var(--fg) / 0.08)",
@@ -201,7 +218,11 @@ export default function Certificates() {
                 }}
                 onMouseEnter={() => setHoveredCard(cert.name)}
                 onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => setSelected(cert)}
+                role="button"
+                tabIndex={0}
+                aria-label={`${cert.name}: show details`}
+                onClick={(e) => open(cert, e.currentTarget)}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open(cert, e.currentTarget))}
               >
                 {/* Terminal title bar */}
                 <div className="flex items-center gap-2 px-4 py-2.5 bg-surface-3 border-b border-white/5">
@@ -224,7 +245,7 @@ export default function Certificates() {
                     <img
                       src={cert.image}
                       alt={cert.name}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center gap-2">
@@ -308,17 +329,18 @@ export default function Certificates() {
         {selected && (
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+            animate={{ opacity: 1, transition: { duration: 0.2 } }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
             onClick={() => setSelected(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 30 }}
-              transition={{ duration: 0.25, type: "spring", stiffness: 260, damping: 22 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.name}
+              initial={{ opacity: 0, scale: 0.5, ...origin }}
+              animate={{ opacity: 1, scale: 1, x: 0, y: 0, transition: { type: "spring", stiffness: 380, damping: 32 } }}
+              exit={{ opacity: 0, scale: 0.5, ...origin, transition: { duration: 0.15, ease: [0.7, 0, 0.84, 0] } }}
               className="bg-surface-1 border rounded-2xl overflow-hidden max-w-xl w-full shadow-2xl max-h-[90vh] overflow-y-auto"
               style={{ borderColor: selected.color + "44" }}
               onClick={(e) => e.stopPropagation()}
@@ -338,7 +360,8 @@ export default function Certificates() {
                 </span>
                 <button
                   onClick={() => setSelected(null)}
-                  className="text-white/30 hover:text-white transition-colors text-base leading-none ml-2"
+                  aria-label="Close"
+                  className="text-white/30 hover:text-white transition-colors text-base leading-none ml-1 -my-2 -mr-2 w-9 h-9 flex items-center justify-center rounded-full"
                 >
                   ✕
                 </button>

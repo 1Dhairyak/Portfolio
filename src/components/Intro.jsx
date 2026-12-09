@@ -24,15 +24,22 @@ function SplitText({ as: Tag = "div", className = "", children }) {
   );
 }
 
+// A saved theme means they've picked a side before: returning visitors skip straight to the page.
+const seen = () => {
+  try { return !!localStorage.getItem("theme"); } catch { return false; }
+};
+
 // "Introducing Dhairya": pick a side, the halves part, and the page burns into the chosen theme.
+// Shown on the first visit only (frequency of use: a one-time moment can take its time, a repeat one shouldn't).
 export default function Intro() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => !seen());
   const [choice, setChoice] = useState(null);
   const [hover, setHover] = useState(null);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
-  }, [open]);
+    if (!open && !choice) document.documentElement.classList.add("intro-done"); // skipped intro
+  }, [open, choice]);
 
   const pick = (side) => {
     if (choice) return;
@@ -42,6 +49,7 @@ export default function Intro() {
 
   const onExitComplete = () => {
     document.documentElement.classList.add("intro-done"); // starts entrance-only effects (e.g. the name highlight)
+    try { localStorage.setItem("theme", choice); } catch { /* storage blocked */ } // dark is the default, so switchTheme won't save it
     switchTheme(choice, innerWidth / 2, innerHeight / 2);
   };
 

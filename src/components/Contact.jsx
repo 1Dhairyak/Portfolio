@@ -118,7 +118,7 @@ export default function Contact() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-16 h-16 rounded-xl flex items-center justify-center transition-all duration-300"
+                  className="w-16 h-16 rounded-xl flex items-center justify-center transition-[border-color,background-color,transform,box-shadow] duration-150 ease-out"
                   style={{
                     border: `2px solid ${mix(border, 27)}`,
                     color: color,
@@ -127,7 +127,7 @@ export default function Contact() {
                   onMouseEnter={(e) => {
                     e.currentTarget.style.border = `2px solid ${border}`;
                     e.currentTarget.style.background = mix(color, 13);
-                    e.currentTarget.style.transform = "scale(1.18) translateY(-4px)";
+                    e.currentTarget.style.transform = "scale(1.08) translateY(-3px)";
                     e.currentTarget.style.boxShadow = `0 8px 30px ${mix(color, 27)}`;
                   }}
                   onMouseLeave={(e) => {
@@ -146,8 +146,8 @@ export default function Contact() {
                     <motion.div
                       initial={{ opacity: 0, x: "-50%", y: 8, scale: 0.9 }}
                       animate={{ opacity: 1, x: "-50%", y: 0, scale: 1 }}
-                      exit={{ opacity: 0, x: "-50%", y: 8, scale: 0.9 }}
-                      transition={{ duration: 0.18 }}
+                      exit={{ opacity: 0, x: "-50%", y: 8, scale: 0.9, transition: { duration: 0.1 } }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="absolute -bottom-16 left-1/2 text-center pointer-events-none z-30"
                     >
                       <span
