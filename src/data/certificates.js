@@ -7,7 +7,7 @@ export const certificates = [
     color: "#FF6B35",
     skills: ["AI Ethics", "Bias Detection", "Safety", "NPTEL"],
     verifyUrl: "",
-    image: "/certs/Responsible & Safe AI Systems-1.jpg",
+    image: "/certs/thumbs/Responsible & Safe AI Systems-1.jpg",
   },
   {
     name: "Prompt Engineering for ChatGPT",
@@ -17,7 +17,7 @@ export const certificates = [
     color: "#866EB2",
     skills: ["Prompt Engineering", "ChatGPT", "LLMs"],
     verifyUrl: "https://coursera.org/verify/4DZQCG9WH4HW",
-    image: "/certs/Coursera 4DZQCG9WH4HW (2)-1.jpg",
+    image: "/certs/thumbs/Coursera 4DZQCG9WH4HW (2)-1.jpg",
   },
   {
     name: "Generative AI for Everyone",
@@ -27,7 +27,7 @@ export const certificates = [
     color: "#FF4B6E",
     skills: ["Generative AI", "LLMs", "AI Applications"],
     verifyUrl: "https://coursera.org/verify/4GK8RKFSUVRK",
-    image: "/certs/Coursera 4GK8RKFSUVRK-1.jpg",
+    image: "/certs/thumbs/Coursera 4GK8RKFSUVRK-1.jpg",
   },
   {
     name: "Generative AI Primer",
@@ -37,7 +37,7 @@ export const certificates = [
     color: "#866EB2",
     skills: ["Generative AI", "Foundations", "Prompt Design"],
     verifyUrl: "https://coursera.org/verify/6TNN8SQS2L3A",
-    image: "/certs/Coursera 6TNN8SQS2L3A (2)-1.jpg",
+    image: "/certs/thumbs/Coursera 6TNN8SQS2L3A (2)-1.jpg",
   },
   {
     name: "The Growth Mindset",
@@ -47,7 +47,7 @@ export const certificates = [
     color: "#00B4D8",
     skills: ["Growth Mindset", "Productivity", "Professional Development"],
     verifyUrl: "https://coursera.org/verify/AA7UVKREHCN1",
-    image: "/certs/Coursera AA7UVKREHCN1-1.jpg",
+    image: "/certs/thumbs/Coursera AA7UVKREHCN1-1.jpg",
   },
   {
     name: "ChatGPT for Beginners: Save time with Excel",
@@ -57,7 +57,7 @@ export const certificates = [
     color: "#0056D2",
     skills: ["ChatGPT", "Excel", "AI Productivity"],
     verifyUrl: "https://coursera.org/verify/AB5EXUXK8H7W",
-    image: "/certs/Coursera AB5EXUXK8H7W (2)-1.jpg",
+    image: "/certs/thumbs/Coursera AB5EXUXK8H7W (2)-1.jpg",
   },
   {
     name: "GenAI for Everyone",
@@ -67,7 +67,7 @@ export const certificates = [
     color: "#FF6B35",
     skills: ["Generative AI", "Analytics", "Business AI"],
     verifyUrl: "https://coursera.org/verify/BSMC2LX44M4W",
-    image: "/certs/Coursera BSMC2LX44M4W-1.jpg",
+    image: "/certs/thumbs/Coursera BSMC2LX44M4W-1.jpg",
   },
   {
     name: "Performing Data Aggregation using SQL",
@@ -77,7 +77,7 @@ export const certificates = [
     color: "#CFB87C",
     skills: ["SQL", "Data Aggregation", "Aggregate Functions"],
     verifyUrl: "https://coursera.org/verify/ECL1GOLXJ2DM",
-    image: "/certs/Coursera ECL1GOLXJ2DM-1.jpg",
+    image: "/certs/thumbs/Coursera ECL1GOLXJ2DM-1.jpg",
   },
   {
     name: "Generative AI with Large Language Models",
@@ -87,7 +87,7 @@ export const certificates = [
     color: "#FF9900",
     skills: ["LLMs", "Fine-tuning", "AWS", "Transformers"],
     verifyUrl: "https://coursera.org/verify/HZHFFG54FWZF",
-    image: "/certs/Coursera HZHFFG54FWZF-1.jpg",
+    image: "/certs/thumbs/Coursera HZHFFG54FWZF-1.jpg",
   },
   {
     name: "AI For Everyone",
@@ -97,7 +97,7 @@ export const certificates = [
     color: "#FF4B6E",
     skills: ["AI Strategy", "Machine Learning", "AI Workflow"],
     verifyUrl: "https://coursera.org/verify/L1Y81JRGL3UD",
-    image: "/certs/Coursera L1Y81JRGL3UD-1.jpg",
+    image: "/certs/thumbs/Coursera L1Y81JRGL3UD-1.jpg",
   },
   {
     name: "Algorithms on Strings",
@@ -107,7 +107,7 @@ export const certificates = [
     color: "#00629B",
     skills: ["String Algorithms", "Pattern Matching", "Data Structures"],
     verifyUrl: "https://coursera.org/verify/LCZKMS9SV3AF",
-    image: "/certs/Coursera LCZKMS9SV3AF (2)-1.jpg",
+    image: "/certs/thumbs/Coursera LCZKMS9SV3AF (2)-1.jpg",
   },
   {
     name: "Critical Thinking Skills for the Professional",
@@ -117,7 +117,7 @@ export const certificates = [
     color: "#00B4D8",
     skills: ["Critical Thinking", "Problem Solving", "Decision Making"],
     verifyUrl: "https://coursera.org/verify/TCWQM9EI72UB",
-    image: "/certs/Coursera TCWQM9EI72UB-1.jpg",
+    image: "/certs/thumbs/Coursera TCWQM9EI72UB-1.jpg",
   },
   {
     name: "Introduction to Large Language Models",
@@ -127,7 +127,7 @@ export const certificates = [
     color: "#4285F4",
     skills: ["LLMs", "Google Cloud", "Vertex AI"],
     verifyUrl: "https://coursera.org/verify/V77XCR77HD9M",
-    image: "/certs/Coursera V77XCR77HD9M-1.jpg",
+    image: "/certs/thumbs/Coursera V77XCR77HD9M-1.jpg",
   },
   {
     name: "ChatGPT Advanced Data Analysis",
@@ -137,7 +137,7 @@ export const certificates = [
     color: "#866EB2",
     skills: ["ChatGPT", "Data Analysis", "Advanced Prompting"],
     verifyUrl: "https://coursera.org/verify/VJJL2KUR5NC5",
-    image: "/certs/Coursera VJJL2KUR5NC5 (2)-1.jpg",
+    image: "/certs/thumbs/Coursera VJJL2KUR5NC5 (2)-1.jpg",
   },
   {
     name: "Introduction to Generative AI",
@@ -147,7 +147,7 @@ export const certificates = [
     color: "#4285F4",
     skills: ["Generative AI", "Google Cloud", "Foundation Models"],
     verifyUrl: "https://coursera.org/verify/WLM7V9AXS73W",
-    image: "/certs/Coursera WLM7V9AXS73W (2)-1.jpg",
+    image: "/certs/thumbs/Coursera WLM7V9AXS73W (2)-1.jpg",
   },
   {
     name: "Dynamic Programming, Greedy Algorithms",
@@ -157,7 +157,7 @@ export const certificates = [
     color: "#CFB87C",
     skills: ["Dynamic Programming", "Greedy Algorithms", "Optimization"],
     verifyUrl: "https://coursera.org/verify/WVSWY55SCDC9",
-    image: "/certs/Coursera WVSWY55SCDC9 (2)-1.jpg",
+    image: "/certs/thumbs/Coursera WVSWY55SCDC9 (2)-1.jpg",
   },
   {
     name: "Learn to Code with AI",
@@ -167,7 +167,7 @@ export const certificates = [
     color: "#00C4B4",
     skills: ["AI-assisted Coding", "JavaScript", "Scrimba"],
     verifyUrl: "https://coursera.org/verify/XX4NXPC3N67Q",
-    image: "/certs/Coursera XX4NXPC3N67Q (2)-1.jpg",
+    image: "/certs/thumbs/Coursera XX4NXPC3N67Q (2)-1.jpg",
   },
   {
     name: "Fundamentals of Management",
@@ -177,7 +177,7 @@ export const certificates = [
     color: "#0057B8",
     skills: ["Management", "Leadership", "Organizational Behavior"],
     verifyUrl: "https://coursera.org/verify/VVE4ZNUFMTM9",
-    image: "/certs/Dhairya roll 48-1.jpg",
+    image: "/certs/thumbs/Dhairya roll 48-1.jpg",
   },
   {
     name: "Introduction to Data Engineering",
@@ -187,7 +187,7 @@ export const certificates = [
     color: "#FF9900",
     skills: ["Data Engineering", "AWS", "ETL", "Data Pipelines"],
     verifyUrl: "https://coursera.org/verify/9GZC0LET1J1Z",
-    image: "/certs/Coursera 9GZC0LET1J1Z_page-0001.jpg",
+    image: "/certs/thumbs/Coursera 9GZC0LET1J1Z_page-0001.jpg",
   },
   {
     name: "Source Systems, Data Ingestion, and Pipelines",
@@ -197,7 +197,7 @@ export const certificates = [
     color: "#FF9900",
     skills: ["Data Ingestion", "Pipelines", "AWS", "Source Systems"],
     verifyUrl: "https://coursera.org/verify/5DFMSKWL2KZA",
-    image: "/certs/Coursera 5DFMSKWL2KZA_page-0001.jpg",
+    image: "/certs/thumbs/Coursera 5DFMSKWL2KZA_page-0001.jpg",
   },
   {
     name: "Data Storage and Queries",
@@ -207,7 +207,7 @@ export const certificates = [
     color: "#FF9900",
     skills: ["Data Storage", "SQL Queries", "AWS", "Data Warehousing"],
     verifyUrl: "https://coursera.org/verify/WPQD8T23K0LV",
-    image: "/certs/Coursera WPQD8T23K0LV_page-0001.jpg",
+    image: "/certs/thumbs/Coursera WPQD8T23K0LV_page-0001.jpg",
   },
   {
     name: "Data Modeling, Transformation, and Serving",
@@ -217,6 +217,6 @@ export const certificates = [
     color: "#FF9900",
     skills: ["Data Modeling", "Transformation", "AWS", "Data Serving"],
     verifyUrl: "https://coursera.org/verify/AWZE8X2Q3GKQ",
-    image: "/certs/Coursera AWZE8X2Q3GKQ_page-0001.jpg",
+    image: "/certs/thumbs/Coursera AWZE8X2Q3GKQ_page-0001.jpg",
   },
 ];

@@ -245,6 +245,8 @@ export default function Certificates() {
                     <img
                       src={cert.image}
                       alt={cert.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
@@ -266,7 +268,7 @@ export default function Certificates() {
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: hoveredCard === cert.name ? 1 : 0 }}
-                    className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[1px]"
+                    className="absolute inset-0 flex items-center justify-center bg-black/50"
                   >
                     <span className="font-mono text-xs text-accent border border-accent/30 px-3 py-1.5 rounded-lg bg-black/40">
                       $ cat details →
@@ -451,7 +453,7 @@ export default function Certificates() {
                     href={selected.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 rounded-xl border transition-all duration-200 hover:opacity-80"
+                    className="arrow-btn inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 rounded-xl border transition-all duration-200 hover:opacity-80"
                     style={{ color: selected.color, borderColor: selected.color + "44", background: selected.color + "11" }}
                   >
                     $ curl -X GET /verify/certificate →

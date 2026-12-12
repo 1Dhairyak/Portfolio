@@ -34,7 +34,7 @@ export default function AboutMe() {
                 </div>
               ))}
             </div>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }} className="inline-flex items-center gap-2 mt-8 border border-accent text-accent px-6 py-2.5 rounded-full font-mono text-sm hover:bg-accent-fill hover:text-on-accent transition-colors duration-200">
+            <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }} className="arrow-btn inline-flex items-center gap-2 mt-8 border border-accent text-accent px-6 py-2.5 rounded-full font-mono text-sm hover:bg-accent-fill hover:text-on-accent transition-colors duration-200">
               Read More →
             </a>
           </motion.div>

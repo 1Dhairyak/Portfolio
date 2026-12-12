@@ -136,17 +136,17 @@ function ProjectCard({ project, main, playing }) {
         {main && (
           <div className="flex flex-wrap gap-3">
             {project.repo && (
-              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border border-white/30 text-white px-4 py-2 rounded-full text-sm font-mono hover:border-accent hover:text-accent transition-colors duration-200">
+              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="arrow-btn flex items-center gap-2 border border-white/30 text-white px-4 py-2 rounded-full text-sm font-mono hover:border-accent hover:text-accent transition-colors duration-200">
                 <FaGithub size={14} />Repository
               </a>
             )}
             {project.demo && (
-              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-accent-fill text-on-accent px-4 py-2 rounded-full text-sm font-mono font-bold hover:bg-accent-fill/80 transition-colors duration-200">
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="arrow-btn flex items-center gap-2 bg-accent-fill text-on-accent px-4 py-2 rounded-full text-sm font-mono font-bold hover:bg-accent-fill/80 transition-colors duration-200">
                 <FaExternalLinkAlt size={12} />Live Demo
               </a>
             )}
             {project.video && (
-              <a href={project.video} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border border-red-500/60 text-white px-4 py-2 rounded-full text-sm font-mono hover:border-red-500 hover:text-red-400 transition-colors duration-200">
+              <a href={project.video} target="_blank" rel="noopener noreferrer" className="arrow-btn flex items-center gap-2 border border-red-500/60 text-white px-4 py-2 rounded-full text-sm font-mono hover:border-red-500 hover:text-red-400 transition-colors duration-200">
                 <FaYoutube size={14} />Demo Video
               </a>
             )}
