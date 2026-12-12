@@ -4,7 +4,7 @@ import { projects } from "../data/projects";
 import { FaGithub, FaExternalLinkAlt, FaYoutube } from "react-icons/fa";
 
 const SLIDE_INTERVAL = 4000;
-const arrowCls = "w-10 h-10 rounded-full border border-white/20 text-white/60 hover:border-accent hover:text-accent flex items-center justify-center transition-colors duration-200";
+const arrowCls = "w-11 h-11 rounded-full border border-white/20 text-white/60 hover:border-accent hover:text-accent flex items-center justify-center transition-colors duration-200";
 
 export default function Projects() {
   const [current, setCurrent] = useState(0);
@@ -21,18 +21,20 @@ export default function Projects() {
     setCurrent((c) => (c === 0 ? projects.length - 1 : c - 1));
   }, []);
 
+  // Restarts on every change, so a manual click/swipe gets a full 4s before auto-advance moves on.
   useEffect(() => {
     if (hovered) return; // pause auto-slide while user hovers the main card
-    const timer = setInterval(next, SLIDE_INTERVAL);
-    return () => clearInterval(timer);
-  }, [next, hovered]);
+    const timer = setTimeout(next, SLIDE_INTERVAL);
+    return () => clearTimeout(timer);
+  }, [next, hovered, current]);
 
   const getIndex = (offset) => (current + offset + projects.length) % projects.length;
 
   const variants = {
     enter: (dir) => ({ x: dir > 0 ? 80 : -80, opacity: 0, scale: 0.96 }),
-    center: { x: 0, opacity: 1, scale: 1 },
-    exit: (dir) => ({ x: dir > 0 ? -80 : 80, opacity: 0, scale: 0.96 }),
+    // enter eases out over 300ms, exit eases in at half that: closing gets out of the way faster
+    center: { x: 0, opacity: 1, scale: 1, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } },
+    exit: (dir) => ({ x: dir > 0 ? -80 : 80, opacity: 0, scale: 0.96, transition: { duration: 0.15, ease: [0.7, 0, 0.84, 0] } }),
   };
 
   return (
@@ -46,13 +48,15 @@ export default function Projects() {
         </motion.p>
         <div className="relative flex items-center justify-center gap-6 min-h-[420px]">
           <div className="hidden lg:block w-64 flex-shrink-0 cursor-pointer opacity-40 scale-90 transition-opacity duration-300 hover:opacity-60" onClick={prev}>
-            <ProjectCard project={projects[getIndex(-1)]} mini />
+            <motion.div key={getIndex(-1)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+              <ProjectCard project={projects[getIndex(-1)]} mini />
+            </motion.div>
           </div>
-          <div className="w-full max-w-md flex-shrink-0 overflow-hidden" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-            <AnimatePresence mode="wait" custom={direction}>
+          <div className="relative w-full max-w-md flex-shrink-0 overflow-hidden" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+            <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               <motion.div
                 key={current} custom={direction} variants={variants} initial="enter" animate="center" exit="exit"
-                transition={{ duration: 0.28, ease: "easeInOut" }} style={{ willChange: "transform, opacity", touchAction: "pan-y" }}
+                style={{ willChange: "transform, opacity", touchAction: "pan-y" }}
                 // swipe left/right to change project (phones); vertical scrolling stays native
                 drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
                 onDragEnd={(_, { offset, velocity }) => {
@@ -65,15 +69,20 @@ export default function Projects() {
             </AnimatePresence>
           </div>
           <div className="hidden lg:block w-64 flex-shrink-0 cursor-pointer opacity-40 scale-90 transition-opacity duration-300 hover:opacity-60" onClick={next}>
-            <ProjectCard project={projects[getIndex(1)]} mini />
+            <motion.div key={getIndex(1)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+              <ProjectCard project={projects[getIndex(1)]} mini />
+            </motion.div>
           </div>
         </div>
         {/* below lg the side cards are hidden, so the arrows sit beside the dots instead of over the card */}
         <div className="flex items-center justify-center gap-4 mt-10">
           <button onClick={prev} aria-label="Previous project" className={`${arrowCls} lg:hidden`}>←</button>
-          <div className="flex gap-2">
+          <div className="flex">
+            {/* the dot is 8px, the button around it is padded to a real hit area */}
             {projects.map((_, i) => (
-              <button key={i} aria-label={`Show project ${i + 1}`} onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }} className={`h-2 rounded-full transition-all duration-300 ${i === current ? "bg-accent-fill w-6" : "bg-white/25 w-2 hover:bg-white/50"}`} />
+              <button key={i} aria-label={`Show project ${i + 1}`} aria-current={i === current ? "true" : undefined} onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }} className="group px-1.5 py-4">
+                <span className={`block h-2 rounded-full transition-all duration-300 ${i === current ? "bg-accent-fill w-6" : "bg-white/25 w-2 group-hover:bg-white/50"}`} />
+              </button>
             ))}
           </div>
           <button onClick={next} aria-label="Next project" className={`${arrowCls} lg:hidden`}>→</button>

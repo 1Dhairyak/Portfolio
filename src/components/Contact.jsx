@@ -99,13 +99,15 @@ export default function Contact() {
             <p className="text-white/30 font-mono text-xs">// click to cycle platforms</p>
           </motion.div>
 
+          {/* white card (light theme's violet band) holding the socials and status */}
+          <div className="contact-card flex flex-col items-center gap-10 bg-surface-1 rounded-3xl px-6 pt-10 pb-8 md:px-12 shadow-2xl">
           {/* Social icons with animated hover popup */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="flex gap-8 flex-wrap justify-center"
+            className="flex gap-8 flex-wrap justify-center pb-12"
           >
             {socials.map(({ icon, href, label, color, border, description }) => (
               <div
@@ -118,7 +120,7 @@ export default function Contact() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-16 h-16 rounded-xl flex items-center justify-center transition-all duration-300"
+                  className="w-16 h-16 rounded-xl flex items-center justify-center transition-[border-color,background-color,transform,box-shadow] duration-150 ease-out"
                   style={{
                     border: `2px solid ${mix(border, 27)}`,
                     color: color,
@@ -127,7 +129,7 @@ export default function Contact() {
                   onMouseEnter={(e) => {
                     e.currentTarget.style.border = `2px solid ${border}`;
                     e.currentTarget.style.background = mix(color, 13);
-                    e.currentTarget.style.transform = "scale(1.18) translateY(-4px)";
+                    e.currentTarget.style.transform = "scale(1.08) translateY(-3px)";
                     e.currentTarget.style.boxShadow = `0 8px 30px ${mix(color, 27)}`;
                   }}
                   onMouseLeave={(e) => {
@@ -146,8 +148,8 @@ export default function Contact() {
                     <motion.div
                       initial={{ opacity: 0, x: "-50%", y: 8, scale: 0.9 }}
                       animate={{ opacity: 1, x: "-50%", y: 0, scale: 1 }}
-                      exit={{ opacity: 0, x: "-50%", y: 8, scale: 0.9 }}
-                      transition={{ duration: 0.18 }}
+                      exit={{ opacity: 0, x: "-50%", y: 8, scale: 0.9, transition: { duration: 0.1 } }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="absolute -bottom-16 left-1/2 text-center pointer-events-none z-30"
                     >
                       <span
@@ -176,7 +178,7 @@ export default function Contact() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="mt-4 bg-surface-2 border border-white/10 rounded-xl px-6 py-4 font-mono text-sm text-center max-w-md"
+            className="bg-surface-2 border border-white/10 rounded-xl px-6 py-4 font-mono text-sm text-center max-w-md"
           >
             <span className="text-white/30">$ </span>
             <span className="text-accent">status</span>
@@ -184,6 +186,7 @@ export default function Contact() {
             <br />
             <span className="text-green-400 text-xs mt-1 block">✓ Open to opportunities · Responding within 24h</span>
           </motion.div>
+          </div>
         </div>
       </div>
     </section>

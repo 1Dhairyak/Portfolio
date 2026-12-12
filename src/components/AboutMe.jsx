@@ -47,7 +47,7 @@ export default function AboutMe() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {items.map((skill) => (
-                    <motion.span key={skill.name} whileHover={{ scale: 1.45 }} transition={{ type: "spring", stiffness: 300, damping: 18 }} style={{ willChange: "transform" }} className="flex items-center gap-1.5 bg-white/5 border border-white/10 text-white/70 text-xs px-3 py-1.5 rounded-full font-mono hover:border-accent hover:text-accent hover:bg-accent-fill/10 hover:shadow-[0_0_14px_rgba(0,255,157,0.35)] transition-colors duration-150 cursor-default origin-center">
+                    <motion.span key={skill.name} whileHover={{ scale: 1.12 }} transition={{ type: "spring", stiffness: 500, damping: 30 }} style={{ willChange: "transform" }} className="flex items-center gap-1.5 bg-white/5 border border-white/10 text-white/70 text-xs px-3 py-1.5 rounded-full font-mono hover:border-accent hover:text-accent hover:bg-accent-fill/10 hover:shadow-[0_0_14px_rgba(0,255,157,0.35)] transition-colors duration-150 cursor-default origin-center">
                       <span>{skill.icon}</span>{skill.name}
                     </motion.span>
                   ))}

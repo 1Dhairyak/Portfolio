@@ -97,12 +97,14 @@ export default function FloatingBg() {
     }
 
     const root = document.documentElement;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function draw() {
       animId = requestAnimationFrame(draw);
       // Hold still while the theme burns: this layer sits under the live page snapshot, and redrawing
       // it would make the browser re-render the whole page every frame of the fire.
       if (root.classList.contains("theme-switching")) return;
+      if (still && theme === root.dataset.theme) return; // reduced motion: one static frame per theme
       syncTheme();
       ctx.clearRect(0, 0, W, H);
 
@@ -298,6 +300,7 @@ export default function FloatingBg() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
       lastFont = ""; // resizing resets the context state
+      theme = undefined; // forces a redraw (the reduced-motion still frame was just cleared)
     };
 
     window.addEventListener("mousemove", onMouseMove);
