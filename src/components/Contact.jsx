@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Honey, GooSwap } from "./TextFx";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaEnvelope, FaPhoneAlt, FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
 
@@ -64,8 +65,11 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-center text-4xl font-bold text-white mb-4 font-sans tracking-wide"
         >
-          Contact
+          <Honey text="Contact" drips={[1, 4, 6]} />
         </motion.h2>
+        <p className="text-center font-sans font-extrabold text-white text-3xl md:text-5xl tracking-tight mb-4">
+          LET&apos;S <GooSwap words={["PLAN", "BUILD", "SHIP"]} className="text-accent min-w-[4.2ch]" />
+        </p>
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -92,7 +96,7 @@ export default function Contact() {
                 onClick={cyclePlatform}
                 title="Click to cycle"
               >
-                {platforms[platformIdx]}
+                <GooSwap words={platforms} index={platformIdx} mode="slime" />
                 <span className="animate-pulse">|</span>
               </span>
             </p>

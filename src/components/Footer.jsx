@@ -1,8 +1,10 @@
 import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
+import { Swoosh } from "./TextFx";
 
 export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-white/5 py-8 px-8">
+      <Swoosh text="thanks for scrolling ✦" className="block w-full max-w-xl mx-auto mb-6 text-white" />
       <div className="max-w-6xl mx-auto flex flex-col md:grid md:grid-cols-3 items-center gap-4">
         <div>
           <p className="text-white/50 text-sm font-sans">Created By <span className="text-accent font-semibold">Dhairya</span></p>

@@ -270,3 +270,36 @@ body::after {
   border-radius: 2px 0 0 2px;
   z-index: 40;
 }
+
+/* ── Text effects (TextFx.jsx) ── */
+/* honey: the shared goo filter melts each strand into its letter */
+.honey { filter: url(#goo); }
+.honey-md { filter: url(#goo-md); }
+.honey-lg { filter: url(#goo-md); }
+@media (min-width: 768px) { .honey-lg { filter: url(#goo-lg); } }
+.drip-l { position: relative; display: inline-block; line-height: 1; }
+.drip {
+  position: absolute; left: 50%; top: 0.78em;
+  width: 0.15em; height: 0.12em; margin-left: -0.075em;
+  border-radius: 0 0 0.08em 0.08em; background: currentColor;
+  animation: drip-grow 3.6s ease-in-out infinite;
+}
+.drip::after {
+  content: ""; position: absolute; left: 50%; bottom: -0.09em;
+  width: 0.21em; height: 0.21em; margin-left: -0.105em;
+  border-radius: 50%; background: currentColor;
+  animation: drip-drop 3.6s ease-in infinite; animation-delay: inherit;
+}
+@keyframes drip-grow { 0% { height: 0.1em } 50% { height: 0.48em } 62% { height: 0.3em } 100% { height: 0.1em } }
+@keyframes drip-drop {
+  0%, 56% { transform: translateY(0); opacity: 1 }
+  78% { transform: translateY(1.3em); opacity: 0 }
+  79%, 90% { transform: translateY(0); opacity: 0 }
+  100% { opacity: 1 }
+}
+/* rotating badge */
+.badge-spin { animation: badge-spin 14s linear infinite; }
+@keyframes badge-spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+  .drip, .drip::after, .badge-spin { animation: none; }
+}

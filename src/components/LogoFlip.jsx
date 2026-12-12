@@ -4,7 +4,7 @@ import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, useRed
 const SLICES = 16; // stacked copies of the mark, each a little deeper: the logo's thickness
 const ease = (t) => t * t * (3 - 2 * t);
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
-const LOGO = "font-sans font-extrabold leading-none tracking-tight text-[clamp(14rem,42vw,32rem)]";
+const LOGO = "font-sans font-extrabold leading-none tracking-tight text-[length:min(75vw,75vh)]"; // as big as the screen allows: height-bound on desktop, width-bound on phones
 
 // Opening stage: the page loads on the centered 3D D with the two role labels. Scrolling raises the hero
 // over the stage and the D flies into the "D" of "Dhairya" (#hero-d in Hero), landing exactly on it
