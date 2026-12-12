@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Honey, WordDrum } from "./TextFx";
 import { motion, useAnimationFrame, useScroll, useInView, useReducedMotion } from "framer-motion";
 import { skills } from "../data/skills";
 
@@ -54,9 +55,12 @@ export default function SkillsDeck() {
         className="relative z-10 flex flex-col items-center text-center px-6"
       >
         <h2 className="font-sans font-extrabold tracking-tighter text-white text-5xl md:text-6xl">
-          The Skills Deck<span className="text-accent">.</span>
+          <Honey text="The Skills Deck" drips={[2, 6, 9, 14]} /><span className="text-accent">.</span>
         </h2>
-        <p className="mt-3 text-white/50 font-sans text-sm md:text-base">Backend, AI, front-end, data, cloud and the testing that holds it together.</p>
+        <p className="mt-4 text-white/50 font-sans text-sm md:text-base">Backend, AI, front-end, data, cloud and the testing that holds it together.</p>
+        <p className="mt-9 mb-3 text-white font-sans font-bold text-xl md:text-2xl">
+          I build <WordDrum words={["backends", "AI agents", "front-ends", "data pipelines", "cloud infra", "test suites"]} />
+        </p>
         <a
           href="#contact"
           onClick={toContact}
@@ -69,7 +73,7 @@ export default function SkillsDeck() {
         </a>
       </motion.div>
 
-      <div className="relative flex-1 min-h-[420px] md:min-h-[520px] -mt-6 overflow-hidden" aria-label="Skill categories">
+      <div className="relative flex-1 min-h-[420px] md:min-h-[460px] -mt-6 overflow-hidden" aria-label="Skill categories">
         <div className="absolute inset-0 origin-center scale-[0.6] sm:scale-[0.8] lg:scale-100" style={{ perspective: P }}>
           {CARDS.map(([label, items], i) => (
             <div
