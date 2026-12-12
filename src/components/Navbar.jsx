@@ -8,11 +8,11 @@ const IN = [0.7, 0, 0.84, 0];
 // hamburger lines → X: top and bottom lines meet in the middle (5px gap + 2px line = 7px) and turn
 const burger = [{ rotate: 45, y: 7 }, { opacity: 0, scaleX: 0 }, { rotate: -45, y: -7 }];
 
-// The D. mark: also the intro's last frame
-export function Logo({ className = "" }) {
+// The D mark (intro, nav cover); `full` spells the navbar wordmark "DHAIRYA."
+export function Logo({ full = false, className = "" }) {
   return (
-    <span className={`font-sans font-extrabold tracking-tight text-white leading-none ${className}`}>
-      D<span className="text-accent">.</span>
+    <span className={`font-sans font-extrabold tracking-tighter text-white leading-none ${className}`}>
+      {full ? <>DHAIRYA<span className="text-accent">.</span></> : "D"}
     </span>
   );
 }
@@ -28,7 +28,7 @@ function circleTo(el, x, y) {
   covering = true;
   const cover = document.createElement("div");
   cover.className = "fixed inset-0 z-[90] flex items-center justify-center bg-accent-fill pointer-events-none";
-  cover.innerHTML = '<span class="font-sans font-extrabold tracking-tight text-6xl text-on-accent">D.</span>';
+  cover.innerHTML = '<span class="font-sans font-extrabold tracking-tight text-6xl text-on-accent">D</span>';
   document.body.appendChild(cover);
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   cover
@@ -87,7 +87,7 @@ export default function Navbar() {
         className="pointer-events-auto w-full md:w-auto flex items-center justify-between gap-6 pl-5 pr-2 py-1.5 rounded-full bg-surface-1/80 backdrop-blur-md border border-white/10 shadow-lg"
       >
         <button aria-label="Dhairya, back to top" className="cursor-pointer select-none" onClick={(e) => scrollTo("Home", e)}>
-          <Logo className="text-2xl" />
+          <Logo full className="text-xl" />
         </button>
 
         <div className="flex items-center gap-2 md:gap-5">
@@ -98,7 +98,7 @@ export default function Navbar() {
                   <button
                     onClick={(e) => scrollTo(link, e)}
                     aria-current={active === link ? "true" : undefined}
-                    className="font-sans text-sm font-semibold px-4 py-2 rounded-full bg-accent-fill text-on-accent hover:brightness-110 transition-[filter] duration-150"
+                    className="arrow-btn font-sans text-sm font-semibold px-4 py-2 rounded-full bg-accent-fill text-on-accent hover:brightness-110 transition-[filter] duration-150"
                   >
                     {link}
                   </button>

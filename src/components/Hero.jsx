@@ -44,7 +44,7 @@ function CountUp({ value }) {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center z-10 px-6 sm:px-8 pt-28 pb-24 md:py-24">
+    <section className="relative -mt-[100vh] min-h-screen flex items-center justify-center z-20 px-6 sm:px-8 pt-28 pb-24 md:py-24">
       <div className="max-w-6xl w-full mx-auto flex flex-col md:flex-row items-center gap-16">
         <motion.div initial={{ x: -60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5, delay: 0.1, ease: OUT }} className="flex-shrink-0">
           <div className="bg-surface-5 rounded-xl overflow-hidden border border-white/10 shadow-2xl w-72">
@@ -62,7 +62,7 @@ export default function Hero() {
         </motion.div>
         <motion.div initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5, delay: 0.2, ease: OUT }} className="text-center md:text-left">
           <p className="font-mono text-accent text-sm mb-3 tracking-widest uppercase">Console.Log("Hello World")</p>
-          <h1 className="font-sans font-extrabold text-5xl md:text-6xl text-white mb-3 leading-tight">I Am <span className="text-accent hl-name">Dhairya</span></h1>
+          <h1 className="font-sans font-extrabold text-5xl md:text-6xl text-white mb-3 leading-tight">I Am <span className="text-accent hl-name"><span id="hero-d">D</span>hairya</span></h1>
           <p className="text-white/60 text-lg font-sans mb-8">Full-Stack &amp; Backend Developer</p>
           <div className="flex gap-4 justify-center md:justify-start mb-8">
             {socials.map(({ icon, href, label }) => (
@@ -75,8 +75,8 @@ export default function Hero() {
             ))}
           </div>
           <div className="flex gap-4 flex-wrap justify-center md:justify-start mb-10">
-            <a href="#projects" onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }} className="inline-flex items-center gap-2 bg-accent-fill text-on-accent font-bold px-7 py-3 rounded-full hover:bg-accent-fill/80 transition-[background-color,transform] duration-150 active:scale-[0.97] font-mono text-sm">View Projects →</a>
-            <a href="/Dhairya_Kumar_CV.pdf" download className="inline-flex items-center gap-2 border-2 border-accent text-accent font-bold px-7 py-3 rounded-full hover:bg-accent-fill hover:text-on-accent transition-[color,background-color,transform] duration-150 active:scale-[0.97] font-mono text-sm"><FaDownload size={14} />Download CV</a>
+            <a href="#projects" onClick={(e) => { e.preventDefault(); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }} className="arrow-btn inline-flex items-center gap-2 bg-accent-fill text-on-accent font-bold px-7 py-3 rounded-full hover:bg-accent-fill/80 transition-[background-color,transform] duration-150 active:scale-[0.97] font-mono text-sm">View Projects →</a>
+            <a href="/Dhairya_Kumar_CV.pdf" download className="arrow-btn inline-flex items-center gap-2 border-2 border-accent text-accent font-bold px-7 py-3 rounded-full hover:bg-accent-fill hover:text-on-accent transition-[color,background-color,transform] duration-150 active:scale-[0.97] font-mono text-sm"><FaDownload size={14} />Download CV</a>
           </div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.35, ease: OUT }} className="grid grid-cols-2 sm:grid-cols-4 gap-4 border border-white/10 rounded-xl p-4 bg-card backdrop-blur-sm">
             {stats.map(({ value, label }) => (
