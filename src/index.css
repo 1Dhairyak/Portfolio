@@ -23,23 +23,35 @@
   --surface-6: 42 42 42;   /* #2a2a2a */
 }
 
-/* Light = the BallKnowledge palette (lagoon / cloud / ink / pink) with a raspberry accent for punch */
+/* Light = cream paper, near-black ink, one violet accent */
 :root[data-theme="light"] {
   color-scheme: light;
-  --fg: 12 45 61;          /* ink #0c2d3d */
+  --fg: 17 17 17;          /* ink #111 */
   --fg-inverse: 255 255 255;
-  --accent: 160 24 96;     /* raspberry #a01860 — complements the lagoon, 4.9:1 on it */
-  --accent-fill: 242 181 212; /* pink #f2b5d4 */
-  --on-accent: 12 45 61;   /* ink on pink */
-  --card: 252 255 255 / 0.92;
-  --card-strong: 252 255 255 / 1;
-  --surface: 123 223 242;  /* lagoon #7bdff2 */
-  --surface-1: 252 255 255; /* cloud #fcffff */
-  --surface-2: 241 250 252;
-  --surface-3: 226 241 245;
-  --surface-4: 226 241 245;
-  --surface-5: 252 255 255;
-  --surface-6: 226 241 245;
+  --accent: 124 58 237;    /* violet #7c3aed, ~4.9:1 on the cream */
+  --accent-fill: 124 58 237;
+  --on-accent: 255 255 255;
+  --card: 255 255 255 / 0.7;
+  --card-strong: 255 255 255 / 1;
+  --surface: 241 237 229;  /* cream #f1ede5 */
+  --surface-1: 255 255 255;
+  --surface-2: 246 242 236;
+  --surface-3: 234 229 220;
+  --surface-4: 234 229 220;
+  --surface-5: 255 255 255;
+  --surface-6: 224 218 208;
+}
+
+/* Light: contact is a violet band; re-scoping the tokens turns everything inside it white */
+:root[data-theme="light"] #contact {
+  background: rgb(124 58 237);
+  --fg: 255 255 255;
+  --accent: 255 255 255;
+}
+/* ...except the white card on it, which goes back to ink + violet */
+:root[data-theme="light"] #contact .contact-card {
+  --fg: 17 17 17;
+  --accent: 124 58 237;
 }
 
 /* Off-screen sections skip style/layout/paint until scrolled near — smoother scrolling and a much
@@ -70,7 +82,7 @@
   bottom: 4%;
   z-index: -1;
   border-radius: 0.1em;
-  background: rgb(var(--accent-fill));
+  background: rgb(var(--accent-fill) / 0.22);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -88,15 +100,14 @@
 }
 :root[data-theme="light"] .hl-phone {
   display: inline-block;
-  background: #ffd23f;
-  color: #0c2d3d;
+  background: rgb(var(--accent-fill));
+  color: rgb(var(--on-accent));
   padding: 0.3em 0.9em;
   border-radius: 999px;
-  box-shadow: 0 8px 22px rgb(12 45 61 / 0.18);
-  transition: background-color 0.2s, transform 0.2s;
+  box-shadow: 0 8px 22px rgb(124 58 237 / 0.25);
+  transition: transform 0.2s;
 }
 :root[data-theme="light"] .hl-phone:hover {
-  background: rgb(var(--accent-fill));
   transform: translateY(-2px);
 }
 

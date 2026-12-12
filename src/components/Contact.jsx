@@ -99,13 +99,15 @@ export default function Contact() {
             <p className="text-white/30 font-mono text-xs">// click to cycle platforms</p>
           </motion.div>
 
+          {/* white card (light theme's violet band) holding the socials and status */}
+          <div className="contact-card flex flex-col items-center gap-10 bg-surface-1 rounded-3xl px-6 pt-10 pb-8 md:px-12 shadow-2xl">
           {/* Social icons with animated hover popup */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="flex gap-8 flex-wrap justify-center"
+            className="flex gap-8 flex-wrap justify-center pb-12"
           >
             {socials.map(({ icon, href, label, color, border, description }) => (
               <div
@@ -176,7 +178,7 @@ export default function Contact() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
-            className="mt-4 bg-surface-2 border border-white/10 rounded-xl px-6 py-4 font-mono text-sm text-center max-w-md"
+            className="bg-surface-2 border border-white/10 rounded-xl px-6 py-4 font-mono text-sm text-center max-w-md"
           >
             <span className="text-white/30">$ </span>
             <span className="text-accent">status</span>
@@ -184,6 +186,7 @@ export default function Contact() {
             <br />
             <span className="text-green-400 text-xs mt-1 block">✓ Open to opportunities · Responding within 24h</span>
           </motion.div>
+          </div>
         </div>
       </div>
     </section>
