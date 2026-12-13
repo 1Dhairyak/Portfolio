@@ -14,13 +14,11 @@ import Intro from "./components/Intro";
 import LogoFlip from "./components/LogoFlip";
 import SkillsDeck from "./components/SkillsDeck";
 import { MotionConfig } from "framer-motion";
-import { GooDefs } from "./components/TextFx";
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="bg-surface min-h-screen text-white overflow-x-clip">
-      <GooDefs />
       <Intro />
       <FloatingBg />
       <Navbar />

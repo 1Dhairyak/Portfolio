@@ -1,13 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Stretch } from "./TextFx";
 
-// Two windows side by side (stacked on phones): the left says "Dhairya" around the world, the right
-// stretches DHAIRYA apart with honey dripping off it. Then they slide apart like doors onto the page.
 const NAMES = ["Dhairya", "धैर्य", "ダイリヤ", "தைரியா", "ধৈর্য", "Дхайрья", "다이리야", "Dhairya"];
-const STEP = 280; // ms per name
-const HOLD = 700; // ms both windows rest on the last name before the doors open
-const DOORS = 0.7; // s
+const STEP = 220; // ms per name
+const HOLD = 300; // ms both windows rest on the last name before the doors open
+const DOORS = 0.42; // s
 
 // First visit only (a one-time moment can take its time, a repeat one shouldn't); never with reduced motion.
 const firstVisit = () => {
@@ -70,9 +67,9 @@ export default function Intro() {
                   key={i}
                   aria-hidden="true"
                   className="text-white font-sans font-bold text-4xl md:text-6xl"
-                  initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.12 } }}
-                  exit={{ opacity: 0, y: -10, filter: "blur(6px)", transition: { duration: 0.1 } }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.12 } }}
+                  exit={{ opacity: 0, y: -10, transition: { duration: 0.1 } }}
                 >
                   {NAMES[i]}
                 </motion.span>
@@ -80,9 +77,9 @@ export default function Intro() {
             </Window>
           </motion.div>
           <motion.div variants={door(1)} exit="exit" className="flex-1 bg-surface p-3 md:p-5 md:pl-2.5">
-            <Window title="dhairya.honey">
+            <Window title="dhairya.dev">
               <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 200, damping: 18 }}>
-                <Stretch text="DHAIRYA" drips={[1, 4, 6]} className="text-accent font-sans font-extrabold tracking-tight text-[2.6rem] md:text-8xl" />
+                <span className="text-accent font-sans font-extrabold tracking-tight text-[clamp(2rem,9vw,6rem)] md:text-[min(8vw,6rem)]">DHAIRYA</span>
               </motion.div>
             </Window>
           </motion.div>

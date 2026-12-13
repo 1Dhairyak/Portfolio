@@ -58,13 +58,13 @@
 /* the D is tinted in the stage's own tones so it reads as part of it, not a white cut-out */
 .flip-stage,
 .flip-fg {
-  --flip-face: linear-gradient(160deg, #6ee7b7 0%, #10b981 35%, #065f46 75%, #022c22);
+  --mark: #00ffa3;
   --flip-side: #021a14;
   color: #fff;
 }
 :root[data-theme="light"] .flip-stage,
 :root[data-theme="light"] .flip-fg {
-  --flip-face: linear-gradient(160deg, #ddd6fe 0%, #a78bfa 35%, #7c3aed 70%, #5b21b6);
+  --mark: #c4b5fd;
   --flip-side: #3b0f8c;
 }
 .flip-stage {
@@ -78,13 +78,7 @@
     radial-gradient(ellipse at 80% 75%, rgb(236 72 153 / 0.75), transparent 55%),
     linear-gradient(135deg, #3b0f8c, #6d28d9 45%, #8b5cf6);
 }
-.flip-face {
-  background: var(--flip-face);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.flip-slice { color: var(--flip-side); }
+
 
 /* Action buttons: on hover the button floods with the accent and dotted arrows march through it.
    ::before is the fill, ::after the arrows (a repeating dot-arrow mask, faded at the right end). */
@@ -272,34 +266,9 @@ body::after {
 }
 
 /* ── Text effects (TextFx.jsx) ── */
-/* honey: the shared goo filter melts each strand into its letter */
-.honey { filter: url(#goo); }
-.honey-md { filter: url(#goo-md); }
-.honey-lg { filter: url(#goo-md); }
-@media (min-width: 768px) { .honey-lg { filter: url(#goo-lg); } }
-.drip-l { position: relative; display: inline-block; line-height: 1; }
-.drip {
-  position: absolute; left: 50%; top: 0.78em;
-  width: 0.15em; height: 0.12em; margin-left: -0.075em;
-  border-radius: 0 0 0.08em 0.08em; background: currentColor;
-  animation: drip-grow 3.6s ease-in-out infinite;
-}
-.drip::after {
-  content: ""; position: absolute; left: 50%; bottom: -0.09em;
-  width: 0.21em; height: 0.21em; margin-left: -0.105em;
-  border-radius: 50%; background: currentColor;
-  animation: drip-drop 3.6s ease-in infinite; animation-delay: inherit;
-}
-@keyframes drip-grow { 0% { height: 0.1em } 50% { height: 0.48em } 62% { height: 0.3em } 100% { height: 0.1em } }
-@keyframes drip-drop {
-  0%, 56% { transform: translateY(0); opacity: 1 }
-  78% { transform: translateY(1.3em); opacity: 0 }
-  79%, 90% { transform: translateY(0); opacity: 0 }
-  100% { opacity: 1 }
-}
 /* rotating badge */
 .badge-spin { animation: badge-spin 14s linear infinite; }
 @keyframes badge-spin { to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) {
-  .drip, .drip::after, .badge-spin { animation: none; }
+  .badge-spin { animation: none; }
 }

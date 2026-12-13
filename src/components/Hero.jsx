@@ -2,7 +2,7 @@
 import { motion, animate, useInView, useMotionValue, useTransform, useReducedMotion } from "framer-motion";
 import { FaLinkedin, FaGithub, FaInstagram, FaDownload } from "react-icons/fa";
 import profileImg from "../assets/profile.jpg";
-import { Honey, RotatingBadge } from "./TextFx";
+import { RotatingBadge } from "./TextFx";
 
 const stats = [
   { value: "8+", label: "Projects Shipped" },
@@ -63,7 +63,7 @@ export default function Hero() {
         </motion.div>
         <motion.div initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5, delay: 0.2, ease: OUT }} className="text-center md:text-left">
           <p className="font-mono text-accent text-sm mb-3 tracking-widest uppercase">Console.Log("Hello World")</p>
-          <h1 className="font-sans font-extrabold text-5xl md:text-6xl text-white mb-3 leading-tight">I Am <span className="text-accent hl-name"><Honey text="Dhairya" drips={[2, 4, 6]} ids={{ 0: "hero-d" }} /></span></h1>
+          <h1 className="font-sans font-extrabold text-5xl md:text-6xl text-white mb-3 leading-tight">I Am <span className="text-accent hl-name"><span id="hero-d" className="inline-block leading-none">D</span>hairya</span></h1>
           <p className="text-white/60 text-lg font-sans mb-8">Full-Stack &amp; Backend Developer</p>
           <div className="flex gap-4 justify-center md:justify-start mb-8">
             {socials.map(({ icon, href, label }) => (

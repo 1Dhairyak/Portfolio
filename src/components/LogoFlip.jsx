@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion } from "framer-motion";
 
-const SLICES = 16; // stacked copies of the mark, each a little deeper: the logo's thickness
 const ease = (t) => t * t * (3 - 2 * t);
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const LOGO = "font-sans font-extrabold leading-none tracking-tight text-[length:min(75vw,75vh)]"; // as big as the screen allows: height-bound on desktop, width-bound on phones
@@ -18,11 +17,11 @@ export default function LogoFlip() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   // wheel ticks arrive as jumps; the spring turns them into a glide
-  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.0005 });
+  const p = useSpring(scrollYProgress, { stiffness: 320, damping: 36, restDelta: 0.0005 });
 
+  const markOpacity = useTransform(p, [0.24, 0.78], [1, 0]);
   const roleOpacity = useTransform(p, [0, 0.12], [1, 0]);
-  const depth = useTransform(p, [0, 0.25], [1, 0]); // the extrusion melts away as it flies
-  const accent = useTransform(p, [0.05, 0.95], [0, 1]); // the face takes on the hero D's color
+  const accent = useTransform(p, [0.24, 0.78], [0, 1]); // the face takes on the hero D's color
   // the stage shrinks to a glow behind the profile picture and the start of the heading
   const mask = useTransform(p, (v) => {
     if (v <= 0) return "none";
@@ -40,12 +39,9 @@ export default function LogoFlip() {
     target.style.opacity = done ? "1" : "0";
     wrap.style.opacity = done ? "0" : "";
     const t = ease(clamp01(v));
-    wrap.style.transform = "none"; // measure at rest
-    const W = wrap.getBoundingClientRect();
     const L = ghost.current.getBoundingClientRect();
     const T = target.getBoundingClientRect();
-    const s = 1 + (T.height / L.height - 1) * t; // same font both ends: the height ratio is the size ratio
-    wrap.style.transformOrigin = `${L.left - W.left}px ${L.top - W.top}px`;
+    const s = 1 + (T.height / L.height - 1) * t;
     wrap.style.transform = `translate(${(T.left - L.left) * t}px, ${(T.top - L.top) * t}px) scale(${s})`;
   };
   useMotionValueEvent(p, "change", (v) => !reduce && place(v));
@@ -85,26 +81,26 @@ export default function LogoFlip() {
       {/* foreground: over the hero, never catches clicks */}
       <div className="absolute inset-0 z-30 pointer-events-none">
         <div className="flip-fg sticky top-0 h-screen overflow-hidden flex items-center justify-center select-none">
-          <div ref={fly} className="relative" style={{ willChange: "transform" }}>
-            <span ref={ghost} aria-hidden="true" className={`absolute left-0 top-0 invisible ${LOGO}`}>D</span>
-            <div style={{ perspective: 1100 }}>
-              <motion.div style={{ transformStyle: "preserve-3d" }} className={`relative ${LOGO}`}>
-                {Array.from({ length: SLICES }, (_, i) => (
-                  <motion.span
-                    key={i}
-                    aria-hidden="true"
-                    className="flip-slice absolute inset-0"
-                    style={{ transform: `translateZ(${-(i + 1) * 4}px)`, opacity: depth }}
-                  >
-                    D
-                  </motion.span>
-                ))}
-                <span className="flip-face relative block" role="img" aria-label="Dhairya logo">D</span>
-                {/* same glyph in the hero D's color, faded in during the flight */}
-                <motion.span aria-hidden="true" className="absolute inset-0 text-accent" style={{ opacity: accent }}>
-                  D
-                </motion.span>
-              </motion.div>
+          <div aria-hidden="true" className={`relative ${LOGO}`}>
+            <span ref={ghost} className="invisible block">D</span>
+            <div ref={fly} className="absolute inset-0 origin-top-left">
+              <motion.svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full"
+                style={{ opacity: markOpacity }}>
+                <defs>
+                  <linearGradient id="ribbon" x2="0.8" y2="1">
+                    <stop stopColor="#efffff" />
+                    <stop offset=".42" stopColor="currentColor" />
+                    <stop offset="1" stopColor="var(--flip-side)" />
+                  </linearGradient>
+                </defs>
+                <g style={{ color: "var(--mark)" }}>
+                  <path fill="url(#ribbon)" d="M39 35H201a165 165 0 0 1 0 330H39l64-76h98a89 89 0 0 0 0-178h-98Z" />
+                  <path fill="currentColor" d="M39 60l76 90v99l-76 90Z" />
+                  <path fill="url(#ribbon)" d="M131 159l51 41-51 41 24-41Z" />
+                  <path fill="none" stroke="currentColor" strokeWidth="3" d="M135 127h66a73 73 0 0 1 0 146h-66" />
+                </g>
+              </motion.svg>
+              <motion.span className="block text-accent" style={{ opacity: accent }}>D</motion.span>
             </div>
           </div>
 
