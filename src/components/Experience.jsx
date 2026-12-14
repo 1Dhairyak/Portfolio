@@ -6,7 +6,7 @@ const experience = [
     title: "AI Automation Engineer",
     company: "GigaCore Energy",
     location: "Remote",
-    period: "Sep 2026 – Present",
+    period: "Jul 2026 – Present",
     points: [
       ["Client websites", "Built Verra Global, Bene LLC, Precisio Biotix and Lysigen Biotix from scratch. I also added pages to GigaCore Energy, improved performance and SEO, and managed Vercel deployments and Cloudflare DNS."],
       ["Presentation automation", "Built a Python service that turns Google Sheets and Docs into presentations, publishes decks to Drive and logs each run. It checks slide content and layout, locks approved slides and rebuilds only what changed."],
