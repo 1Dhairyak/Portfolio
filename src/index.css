@@ -67,13 +67,29 @@
   --mark: #c4b5fd;
   --flip-side: #3b0f8c;
 }
+/* Keep the inner lines visible on the mint navigation cover. */
+:root:not([data-theme="light"]) .flip-fg.nav-mark {
+  --mark: #064e3b;
+  color: #065f46;
+}
 .flip-stage {
   background:
     radial-gradient(ellipse at 75% 70%, rgb(0 255 157 / 0.22), transparent 55%),
     radial-gradient(ellipse at 20% 20%, rgb(0 255 157 / 0.08), transparent 50%),
     #0a0a0a;
 }
+:root[data-theme="light"] .profile-hero {
+  --accent: 80 29 169;
+  --accent-fill: 99 40 202;
+}
+:root[data-theme="light"] .profile-hero :is(.text-white\/40, .text-white\/60) {
+  color: #493f59;
+}
+:root[data-theme="light"] .profile-hero .hl-name::after {
+  background: rgb(var(--accent-fill) / 0.1);
+}
 :root[data-theme="light"] .flip-stage {
+  opacity: var(--light-glow, 0.1);
   background:
     radial-gradient(ellipse at 80% 75%, rgb(236 72 153 / 0.75), transparent 55%),
     linear-gradient(135deg, #3b0f8c, #6d28d9 45%, #8b5cf6);
@@ -272,3 +288,66 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .badge-spin { animation: none; }
 }
+
+/* Experience: shipped-site cards. Hover grows the card a touch and lights it up in the accent. */
+.site-card-media {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s, border-color 0.3s;
+}
+.site-card:hover .site-card-media,
+.site-card:focus-visible .site-card-media {
+  transform: scale(1.025);
+  border-color: rgb(var(--accent) / 0.6);
+  box-shadow: 0 0 0 1px rgb(var(--accent) / 0.35), 0 18px 50px -12px rgb(var(--accent-fill) / 0.55);
+}
+.site-card:focus-visible { outline: none; }
+
+/* Label that trails the cursor over the cards: dark glass in both themes */
+.cursor-pill {
+  color: #fff;
+  background: rgb(24 24 27 / 0.9);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+}
+
+/* Custom arrow cursor, Experience section only: mint on dark, violet on light */
+#experience, #experience * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3l19 8.6-8 2.4L12.4 23z' fill='%2300ffa3' stroke='%230a0a0a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+}
+:root[data-theme="light"] #experience, :root[data-theme="light"] #experience * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3l19 8.6-8 2.4L12.4 23z' fill='%237c3aed' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-card-media { transition: none; }
+}
+
+/* Contact: full-screen closing page. Violet in light theme, deep emerald in dark; white text in both. */
+.contact-page {
+  --c-bg: #052e22;
+  --c-bg-2: #0a4a36;
+  --c-accent: #00ffa3;
+  color: #fff;
+  background: radial-gradient(ellipse at 85% 10%, var(--c-bg-2), transparent 60%), var(--c-bg);
+}
+:root[data-theme="light"] .contact-page {
+  --c-bg: #6d28f0;
+  --c-bg-2: #7c3aed;
+  --c-accent: #ede9fe;
+}
+.contact-dot { color: var(--c-accent); }
+.contact-rule { border: 0; border-top: 1px solid rgb(255 255 255 / 0.25); }
+.contact-rule-b { border-bottom: 1px solid rgb(255 255 255 / 0.2); }
+.contact-tab { background: rgb(255 255 255 / 0.88); color: #1e1b2e; }
+.contact-field { background: rgb(255 255 255 / 0.92); color: #1e1b2e; }
+.contact-field::placeholder { color: #6b6880; }
+.contact-field:focus { box-shadow: 0 0 0 3px rgb(255 255 255 / 0.45); }
+.contact-send { background: rgb(0 0 0 / 0.22); border: 1px solid rgb(255 255 255 / 0.35); color: #fff; }
+.contact-send:hover { background: rgb(0 0 0 / 0.38); }
+.contact-pill { background: rgb(255 255 255 / 0.12); border: 1px solid rgb(255 255 255 / 0.3); }
+
+/* Certificate cards: hover glow in the card's own color, pure CSS (no React re-render per hover) */
+.cert-card { border-color: rgb(var(--fg) / 0.08); }
+.cert-card:hover, .cert-card:focus-visible {
+  border-color: color-mix(in srgb, var(--c) 33%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--c) 10%, transparent);
+}
+.cert-title { color: rgb(var(--fg) / 0.85); }
+.cert-card:hover .cert-title { color: var(--c); }

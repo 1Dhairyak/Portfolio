@@ -29,7 +29,9 @@ export default function SkillsDeck() {
     if (!inView && turn.current !== null) return;
     const target = reduce ? 0 : scrollYProgress.get() * TURN;
     // ease toward the scroll's angle: wheel ticks jump, the ring glides
-    turn.current = turn.current === null ? target : turn.current + (target - turn.current) * (1 - Math.exp(-dt / 140));
+    const prev = turn.current;
+    turn.current = prev === null ? target : prev + (target - prev) * (1 - Math.exp(-dt / 140));
+    if (prev !== null && Math.abs(turn.current - prev) < 0.001) return; // settled: nothing to repaint
     cards.current.forEach((el, i) => {
       if (!el) return;
       const a = ((((i * STEP - turn.current) % 360) + 540) % 360) - 180; // angle from straight ahead, in [-180, 180)

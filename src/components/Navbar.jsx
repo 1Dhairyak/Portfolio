@@ -1,3 +1,5 @@
+import { createRoot } from "react-dom/client";
+import LogoMark from "./LogoMark";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
@@ -12,7 +14,7 @@ const burger = [{ rotate: 45, y: 7 }, { opacity: 0, scaleX: 0 }, { rotate: -45, 
 export function Logo({ full = false, className = "" }) {
   return (
     <span className={`font-sans font-extrabold tracking-tighter text-white leading-none ${className}`}>
-      {full ? <>DHAIRYA<span className="text-accent">.</span></> : "D"}
+      {full ? <>DHAIRYA<span className="text-accent">.</span></> : <LogoMark className="flip-fg w-[1em] h-[1em]" />}
     </span>
   );
 }
@@ -28,7 +30,8 @@ function circleTo(el, x, y) {
   covering = true;
   const cover = document.createElement("div");
   cover.className = "fixed inset-0 z-[90] flex items-center justify-center bg-accent-fill pointer-events-none";
-  cover.innerHTML = '<span class="font-sans font-extrabold tracking-tight text-6xl text-on-accent">D</span>';
+  const root = createRoot(cover);
+  root.render(<LogoMark className="flip-fg nav-mark w-[140px] h-[140px]" />);
   document.body.appendChild(cover);
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   cover
@@ -40,6 +43,7 @@ function circleTo(el, x, y) {
       }).finished;
     })
     .finally(() => {
+      root.unmount();
       cover.remove();
       covering = false;
     });
@@ -84,7 +88,7 @@ export default function Navbar() {
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.35, ease: OUT }}
-        className="pointer-events-auto w-full md:w-auto flex items-center justify-between gap-6 pl-5 pr-2 py-1.5 rounded-full bg-surface-1/80 backdrop-blur-md border border-white/10 shadow-lg"
+        className="pointer-events-auto w-full md:w-auto flex items-center justify-between gap-6 pl-5 pr-2 py-1.5 rounded-full bg-surface-1/95 border border-white/10 shadow-lg"
       >
         <button aria-label="Dhairya, back to top" className="cursor-pointer select-none" onClick={(e) => scrollTo("Home", e)}>
           <Logo full className="text-xl" />

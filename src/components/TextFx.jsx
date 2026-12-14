@@ -57,25 +57,6 @@ export function RotatingBadge({ text = "SCROLL DOWN • SCROLL DOWN • ", class
   );
 }
 
-export function WordSwap({ words, index, every = 2400, className = "" }) {
-  const tick = useTick(every, index === undefined);
-  const reduce = useReducedMotion();
-  const word = words[(index ?? tick) % words.length];
-  return (
-    <span className={`inline-grid whitespace-nowrap ${className}`}>
-      {words.map((label) => (
-        <span key={label} aria-hidden="true" className="invisible col-start-1 row-start-1">{label}</span>
-      ))}
-      <motion.span key={word} className="col-start-1 row-start-1"
-        initial={reduce ? false : { opacity: 0, y: 5 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.16, ease: "easeOut" }}>
-        {word}
-      </motion.span>
-    </span>
-  );
-}
-
 export function Swoosh({ text, className = "" }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
