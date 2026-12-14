@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
-const links = ["Home", "About", "Experience", "Certificates", "Strengths", "Projects", "Contact"];
+const links = ["Home", "About", "Experience", "Certificates", "Shipped", "Strengths", "Projects", "Contact"];
 const OUT = [0.16, 1, 0.3, 1];
 const IN = [0.7, 0, 0.84, 0];
 // hamburger lines → X: top and bottom lines meet in the middle (5px gap + 2px line = 7px) and turn
@@ -88,14 +88,14 @@ export default function Navbar() {
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.35, ease: OUT }}
-        className="pointer-events-auto w-full md:w-auto flex items-center justify-between gap-6 pl-5 pr-2 py-1.5 rounded-full bg-surface-1/95 border border-white/10 shadow-lg"
+        className="pointer-events-auto w-full md:w-auto flex items-center justify-between gap-4 lg:gap-6 pl-5 pr-2 py-1.5 rounded-full bg-surface-1/95 border border-white/10 shadow-lg"
       >
         <button aria-label="Dhairya, back to top" className="cursor-pointer select-none" onClick={(e) => scrollTo("Home", e)}>
           <Logo full className="text-xl" />
         </button>
 
         <div className="flex items-center gap-2 md:gap-5">
-          <ul className="hidden md:flex items-center gap-5">
+          <ul className="hidden md:flex items-center gap-3 lg:gap-5">
             {links.map((link) =>
               link === "Contact" ? (
                 <li key={link}>
