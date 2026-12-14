@@ -2,41 +2,36 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const NAMES = ["Dhairya", "धैर्य", "ダイリヤ", "தைரியா", "ধৈর্য", "Дхайрья", "다이리야", "Dhairya"];
-const STEP = 220; // ms per name
-const HOLD = 300; // ms both windows rest on the last name before the doors open
-const DOORS = 0.42; // s
+const STEP = 245;
+const HOLD = 370;
+const SEEN_KEY = "intro-seen-v2";
 
 // First visit only (a one-time moment can take its time, a repeat one shouldn't); never with reduced motion.
 const firstVisit = () => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  try { return !localStorage.getItem("intro-seen"); } catch { return false; }
+  if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try { return !localStorage.getItem(SEEN_KEY); } catch { return false; }
 };
-
-function Window({ title, children }) {
-  return (
-    <div className="h-full flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-surface-1 shadow-2xl">
-      <div className="flex items-center gap-2 px-4 py-2.5 bg-surface-4 border-b border-white/5">
-        <span className="w-3 h-3 rounded-full bg-red-500" />
-        <span className="w-3 h-3 rounded-full bg-yellow-400" />
-        <span className="w-3 h-3 rounded-full bg-green-400" />
-        <span className="ml-2 text-xs text-white/40 font-mono">{title}</span>
-      </div>
-      <div className="flex-1 grid place-items-center overflow-hidden">{children}</div>
-    </div>
-  );
-}
 
 export default function Intro() {
   const [open, setOpen] = useState(firstVisit);
   const [i, setI] = useState(0);
-  const [wide] = useState(() => matchMedia("(min-width: 768px)").matches); // side by side vs stacked
   const last = i >= NAMES.length - 1;
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
-    if (open) return;
+    if (open) {
+      const skip = (e) => {
+        if (e.key === "Tab") e.preventDefault();
+        if (e.key === "Escape") setOpen(false);
+      };
+      window.addEventListener("keydown", skip);
+      return () => {
+        window.removeEventListener("keydown", skip);
+        document.documentElement.style.overflow = "";
+      };
+    }
     document.documentElement.classList.add("intro-done"); // starts entrance-only effects (e.g. the name highlight)
-    try { localStorage.setItem("intro-seen", "1"); } catch { /* storage blocked */ }
+    try { localStorage.setItem(SEEN_KEY, "1"); } catch { /* storage blocked */ }
   }, [open]);
 
   useEffect(() => {
@@ -45,44 +40,30 @@ export default function Intro() {
     return () => clearTimeout(t);
   }, [open, i, last]);
 
-  // each half slides off its own side: left/right on desktop, up/down on phones
-  const door = (sign) => ({
-    exit: { [wide ? "x" : "y"]: `${sign * 105}%`, transition: { duration: DOORS, ease: [0.76, 0, 0.24, 1] } },
-  });
-
   return (
     <AnimatePresence>
       {open && (
         <motion.div
           key="intro"
-          role="status"
+          role="dialog" aria-modal="true"
           aria-label="Dhairya"
-          className="fixed inset-0 z-[100] flex flex-col md:flex-row select-none"
-          exit={{ opacity: 1, transition: { duration: DOORS } }}
+          className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-surface select-none"
+          exit={{ y: "-100%", transition: { duration: 0.46, ease: [0.76, 0, 0.24, 1] } }}
         >
-          <motion.div variants={door(-1)} exit="exit" className="flex-1 bg-surface p-3 md:p-5 md:pr-2.5">
-            <Window title="hello.lang">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={i}
-                  aria-hidden="true"
-                  className="text-white font-sans font-bold text-4xl md:text-6xl"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0, transition: { duration: 0.12 } }}
-                  exit={{ opacity: 0, y: -10, transition: { duration: 0.1 } }}
-                >
-                  {NAMES[i]}
-                </motion.span>
-              </AnimatePresence>
-            </Window>
-          </motion.div>
-          <motion.div variants={door(1)} exit="exit" className="flex-1 bg-surface p-3 md:p-5 md:pl-2.5">
-            <Window title="dhairya.dev">
-              <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 200, damping: 18 }}>
-                <span className="text-accent font-sans font-extrabold tracking-tight text-[clamp(2rem,9vw,6rem)] md:text-[min(8vw,6rem)]">DHAIRYA</span>
-              </motion.div>
-            </Window>
-          </motion.div>
+          <button type="button" autoFocus onClick={() => setOpen(false)}
+            className="absolute z-10 bottom-7 right-7 rounded-full border border-white/25 bg-surface-1 text-white text-sm px-5 py-2.5 hover:text-accent">
+            Skip intro →
+          </button>
+          <motion.span
+            key={i}
+            aria-hidden="true"
+            className="whitespace-nowrap font-sans font-bold text-white text-[clamp(2rem,10vw,6rem)] leading-snug"
+            initial={i === 0 ? false : { y: 7, opacity: 0.55 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.12, ease: "easeOut" }}
+          >
+            {NAMES[i]}
+          </motion.span>
         </motion.div>
       )}
     </AnimatePresence>

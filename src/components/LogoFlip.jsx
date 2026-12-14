@@ -21,9 +21,11 @@ export default function LogoFlip() {
   const p = useSpring(scrollYProgress, { stiffness: 320, damping: 36, restDelta: 0.0005 });
 
   const lightGlow = useTransform(p, [0, 0.5], [1, 0.1]);
-  const markOpacity = useTransform(p, [0.24, 0.78], [1, 0]);
-  const roleOpacity = useTransform(p, [0, 0.12], [1, 0]);
-  const accent = useTransform(p, [0.24, 0.78], [0, 1]); // the face takes on the hero D's color
+  const markOpacity = useTransform(p, [0.72, 0.91], [1, 0]);
+  const roleOpacity = useTransform(p, [0, 0.19], [1, 0]);
+  const orbitScale = useTransform(p, [0, 0.32], [1, 1.14]);
+  const roleVisibility = useTransform(p, v => v >= 0.19 ? "hidden" : "visible");
+  const accent = useTransform(p, [0.78, 0.94], [0, 1]); // the face takes on the hero D's color
   // the stage shrinks to a glow behind the profile picture and the start of the heading
   const mask = useTransform(p, (v) => {
     if (v <= 0) return "none";
@@ -65,6 +67,7 @@ export default function LogoFlip() {
     return () => {
       removeEventListener("resize", again);
       const heroD = document.getElementById("hero-d");
+      handoff.current = null;
       if (heroD) heroD.style.opacity = "";
     };
   }, [reduce]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -80,6 +83,7 @@ export default function LogoFlip() {
 
   return (
     <section ref={ref} id="home" className="relative h-[200vh]">
+      <div aria-hidden="true" className="stage-start absolute top-0 h-[15vh] w-px" />
       {/* background: under the hero */}
       <div className="absolute inset-0">
         <motion.div className="flip-stage sticky top-0 h-screen" style={{ "--light-glow": lightGlow, maskImage: mask, WebkitMaskImage: mask }} />
@@ -88,20 +92,28 @@ export default function LogoFlip() {
       {/* foreground: over the hero, never catches clicks */}
       <div className="absolute inset-0 z-30 pointer-events-none">
         <div className="flip-fg sticky top-0 h-screen overflow-hidden flex items-center justify-center select-none">
+          <motion.div aria-hidden="true" className="mark-orbit" style={{ opacity: roleOpacity, scale: orbitScale }}>
+            <div className="orbit-track"><i /><i /></div>
+            <div className="orbit-ticks" />
+          </motion.div>
           <div aria-hidden="true" className={`relative ${LOGO}`}>
             <span ref={ghost} className="invisible block">D</span>
             <div ref={fly} className="absolute inset-0 origin-top-left">
-              <LogoMark className="absolute inset-0 w-full h-full" style={{ opacity: markOpacity }} />
+              <LogoMark className="opening-mark absolute inset-0 w-full h-full" style={{ opacity: markOpacity }} />
               <motion.span className="block text-accent" style={{ opacity: accent }}>D</motion.span>
             </div>
           </div>
 
-          <motion.div
-            style={{ opacity: roleOpacity }}
-            className="absolute inset-x-6 bottom-[12%] flex justify-between font-sans text-xl md:text-4xl font-light tracking-wide leading-tight"
-          >
-            <span>FULL-STACK<br />DEVELOPER</span>
-            <span className="text-right">BACKEND<br />ENGINEER</span>
+          <motion.div style={{ opacity: roleOpacity, visibility: roleVisibility }} className="stage-caption">
+            <span>Full-stack<br />Developer</span>
+            <button type="button" className="stage-scroll"
+              aria-label="Scroll to Dhairya’s profile"
+              onClick={() => document.getElementById("profile")?.scrollIntoView()}>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M10 2v15m-6-6 6 6 6-6" />
+              </svg>
+            </button>
+            <span className="text-right">Backend<br />Engineer</span>
           </motion.div>
         </div>
       </div>

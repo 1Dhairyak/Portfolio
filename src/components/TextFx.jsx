@@ -1,46 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
-
-function useTick(every, enabled = true) {
-  const reduce = useReducedMotion();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (reduce || !enabled) return;
-    const id = setInterval(() => setN((v) => v + 1), every);
-    return () => clearInterval(id);
-  }, [every, reduce, enabled]);
-  return n;
-}
-
-// Word drum: the words roll past like a drum; the current one sits in a soft highlight, its neighbours faint.
-export function WordDrum({ words, every = 1800, className = "" }) {
-  const n = useTick(every);
-  const at = (i) => words[((i % words.length) + words.length) % words.length];
-  return (
-    <span className={`relative inline-grid align-bottom ${className}`} style={{ perspective: 500 }}>
-      <span className="sr-only">{words.join(", ")}</span>
-      {words.map((w) => (
-        <span key={w} aria-hidden="true" className="invisible col-start-1 row-start-1 px-2">{w}</span>
-      ))}
-      <span aria-hidden="true" className="col-start-1 row-start-1 rounded-md bg-accent-fill/15" />
-      <AnimatePresence initial={false}>
-        {[n - 1, n, n + 1].map((i) => (
-          <motion.span
-            key={i}
-            aria-hidden="true"
-            className="col-start-1 row-start-1 px-2 text-accent whitespace-nowrap"
-            initial={{ y: "200%", opacity: 0, rotateX: -60 }}
-            animate={{ y: `${(i - n) * 100}%`, opacity: i === n ? 1 : 0.25, scale: i === n ? 1 : 0.8, rotateX: (n - i) * 40 }}
-            exit={{ y: "-200%", opacity: 0, rotateX: 60 }}
-            transition={{ type: "spring", stiffness: 220, damping: 24 }}
-          >
-            {at(i)}
-          </motion.span>
-        ))}
-      </AnimatePresence>
-    </span>
-  );
-}
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 // Rotating badge: text runs round a circle that keeps turning, an arrow in the middle.
 export function RotatingBadge({ text = "SCROLL DOWN • SCROLL DOWN • ", className = "", ...rest }) {

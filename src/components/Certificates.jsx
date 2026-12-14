@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { certificates } from "../data/certificates";
 
 const ALL_CATEGORIES = ["All", ...Array.from(new Set(certificates.map((c) => c.category)))];
@@ -37,14 +37,9 @@ export default function Certificates() {
     setSelected(cert);
   };
 
-  // modal open: Escape closes it, the page behind doesn't scroll
+  const panel = useRef(null);
   useEffect(() => {
-    if (!selected) return;
-    const root = document.documentElement;
-    root.style.overflow = "hidden";
-    const onKey = (e) => e.key === "Escape" && setSelected(null);
-    addEventListener("keydown", onKey);
-    return () => { root.style.overflow = ""; removeEventListener("keydown", onKey); };
+    if (selected) panel.current.showModal();
   }, [selected]);
 
   // phone swipe row: which card is centered, for the "3 / 22" counter
@@ -53,7 +48,7 @@ export default function Certificates() {
   const onRowScroll = (e) => {
     const row = e.currentTarget;
     const card = row.firstElementChild;
-    if (card) setSlide(Math.round(row.scrollLeft / (card.offsetWidth + 16)));
+    if (card) setSlide(Math.max(0, Math.min(filtered.length - 1, Math.round(row.scrollLeft / (card.offsetWidth + 16)))));
   };
   // a new filter starts the row from the first card
   const pickCategory = (cat) => {
@@ -82,7 +77,7 @@ export default function Certificates() {
           {/* Title bar */}
           <div className="flex items-center gap-3 px-5 py-3 bg-surface-4 border-b border-white/5">
             <TerminalDots />
-            <span className="ml-2 text-xs text-white/30 font-mono">~/portfolio/certificates.js</span>
+            <span className="ml-2 text-xs text-white/60 font-mono">~/portfolio/certificates.js</span>
             <span className="ml-auto text-[10px] font-mono px-2 py-0.5 rounded bg-accent-fill/10 text-accent border border-accent/20">
               ● LIVE
             </span>
@@ -105,13 +100,13 @@ export default function Certificates() {
               <span className="text-white/50"> = {"{"}</span>
             </p>
             <p className="pl-8">
-              <span className="text-green-300">total</span>
+              <span className="text-green-400">total</span>
               <span className="text-white/50">: </span>
               <span className="text-orange-300">{certificates.length}</span>
               <span className="text-white/50">,</span>
             </p>
             <p className="pl-8">
-              <span className="text-green-300">categories</span>
+              <span className="text-green-400">categories</span>
               <span className="text-white/50">: </span>
               <span className="text-orange-300">
                 [{ALL_CATEGORIES.slice(1).map((c) => `"${c}"`).join(", ")}]
@@ -119,19 +114,19 @@ export default function Certificates() {
               <span className="text-white/50">,</span>
             </p>
             <p className="pl-8">
-              <span className="text-green-300">status</span>
+              <span className="text-green-400">status</span>
               <span className="text-white/50">: </span>
               <span className="text-green-400">"verified ✓"</span>
             </p>
             <p>
               <span className="text-white/50">{"}"}</span>
-              <span className="text-white/30">;</span>
+              <span className="text-white/60">;</span>
             </p>
-            <p className="mt-2 text-white/20">
+            <p className="mt-2 text-white/55">
               <span className="text-accent/50">{">"}</span> Rendering{" "}
               <span className="text-accent">{filtered.length}</span> certificates
               {activeCategory !== "All" && (
-                <span className="text-white/30"> in <span className="text-accent">{activeCategory}</span></span>
+                <span className="text-white/60"> in <span className="text-accent">{activeCategory}</span></span>
               )}
               <span className="animate-pulse text-accent">_</span>
             </p>
@@ -146,11 +141,11 @@ export default function Certificates() {
           className="text-center mb-10"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-mono mb-3">
-            <span className="text-white/30">&lt;</span>
+            <span className="text-white/60">&lt;</span>
             <span className="text-accent">Certificates</span>
-            <span className="text-white/30"> /&gt;</span>
+            <span className="text-white/60"> /&gt;</span>
           </h2>
-          <p className="text-white/30 font-mono text-sm tracking-widest">
+          <p className="text-white/60 font-mono text-sm tracking-widest">
             $ cat achievements.log <span className="text-accent animate-pulse">|</span>
           </p>
         </motion.div>
@@ -165,7 +160,7 @@ export default function Certificates() {
         >
           <div className="flex items-center gap-3 mb-3">
             <TerminalDots small />
-            <span className="text-white/20 font-mono text-xs">filter@certs:~$</span>
+            <span className="text-white/55 font-mono text-xs">filter@certs:~$</span>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-accent/60 font-mono text-xs">grep --category=</span>
@@ -174,18 +169,19 @@ export default function Certificates() {
               const color = categoryColors[cat] || categoryColors.All;
               return (
                 <button
+                  aria-pressed={isActive}
                   key={cat}
                   onClick={() => pickCategory(cat)}
                   className="px-4 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 border"
                   style={
                     isActive
                       ? { background: mix(color, 13), color, borderColor: mix(color, 60), fontWeight: 700 }
-                      : { background: "transparent", color: "rgb(var(--fg) / 0.35)", borderColor: "rgb(var(--fg) / 0.1)" }
+                      : { background: "transparent", color: "rgb(var(--fg) / 0.74)", borderColor: "rgb(var(--fg) / 0.1)" }
                   }
                 >
                   {isActive && <span className="mr-1">▶</span>}
                   {cat}
-                  <span className="ml-2 opacity-50">
+                  <span className="ml-2 opacity-80">
                     ({cat === "All" ? certificates.length : certificates.filter((c) => c.category === cat).length})
                   </span>
                 </button>
@@ -199,17 +195,14 @@ export default function Certificates() {
         <div
           ref={rowRef}
           onScroll={onRowScroll}
-          className="cv-auto no-scrollbar flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-6 px-6 scroll-px-6 sm:mx-0 sm:px-0 pb-2"
+          className="no-scrollbar flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-6 px-6 scroll-px-6 sm:mx-0 sm:px-0 pb-2"
         >
-          <AnimatePresence mode="popLayout">
             {filtered.map((cert, i) => (
               <motion.div
-                key={cert.name}
-                layout
-                initial={{ opacity: 0, y: 30, scale: 0.96 }}
+                key={activeCategory + cert.name}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9, y: -10 }}
-                transition={{ delay: Math.min(i, 7) * 0.04, duration: 0.35, type: "spring", stiffness: 200 }}
+                transition={{ delay: Math.min(i, 5) * 0.025, duration: 0.24, ease: "easeOut" }}
                 className="cert-card shrink-0 w-[82%] snap-center sm:w-auto bg-surface-1 border rounded-xl overflow-hidden cursor-pointer group transition-[border-color,box-shadow] duration-300"
                 style={{ "--c": cert.color }}
                 role="button"
@@ -221,7 +214,7 @@ export default function Certificates() {
                 {/* Terminal title bar */}
                 <div className="flex items-center gap-2 px-4 py-2.5 bg-surface-3 border-b border-white/5">
                   <TerminalDots small />
-                  <span className="ml-auto text-[10px] font-mono text-white/20 truncate max-w-[120px]">
+                  <span className="ml-auto text-[10px] font-mono text-white/55 truncate max-w-[120px]">
                     {cert.name.replace(/ /g, "_").toLowerCase().slice(0, 20)}.cert
                   </span>
                   <span
@@ -273,23 +266,23 @@ export default function Certificates() {
                   >
                     {cert.name}
                   </h3>
-                  <p className="text-white/35 font-mono text-xs mb-0.5">
-                    <span className="text-white/20">// issuer: </span>{cert.issuer}
+                  <p className="text-white/65 font-mono text-xs mb-0.5">
+                    <span className="text-white/55">// issuer: </span>{cert.issuer}
                   </p>
-                  <p className="text-white/35 font-mono text-xs mb-3">
-                    <span className="text-white/20">// year: </span>{cert.year}
+                  <p className="text-white/65 font-mono text-xs mb-3">
+                    <span className="text-white/55">// year: </span>{cert.year}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {cert.skills?.slice(0, 3).map((s) => (
                       <span
                         key={s}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded border border-white/10 text-white/35"
+                        className="text-[10px] font-mono px-2 py-0.5 rounded border border-white/10 text-white/65"
                       >
                         {s}
                       </span>
                     ))}
                     {cert.skills?.length > 3 && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-white/10 text-white/20">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-white/10 text-white/55">
                         +{cert.skills.length - 3}
                       </span>
                     )}
@@ -297,10 +290,9 @@ export default function Certificates() {
                 </div>
               </motion.div>
             ))}
-          </AnimatePresence>
         </div>
         {filtered.length > 1 && (
-          <p className="sm:hidden mt-4 text-center font-mono text-xs text-white/40">
+          <p className="sm:hidden mt-4 text-center font-mono text-xs text-white/65">
             ← swipe → <span className="text-accent">{slide + 1}</span> / {filtered.length}
           </p>
         )}
@@ -308,7 +300,7 @@ export default function Certificates() {
         {/* ── Empty state ── */}
         {filtered.length === 0 && (
           <div className="text-center py-20">
-            <p className="font-mono text-white/20 text-sm">// No certificates found in this category</p>
+            <p className="font-mono text-white/55 text-sm">// No certificates found in this category</p>
           </div>
         )}
       </div>
@@ -316,23 +308,15 @@ export default function Certificates() {
       {/* ══════════════════════════════════════
           LIGHTBOX MODAL
       ══════════════════════════════════════ */}
-      <AnimatePresence>
+      <dialog ref={panel} aria-label={selected?.name}
+        className="m-auto w-[calc(100%-2rem)] md:w-[88vw] max-w-xl md:max-w-none max-h-[90dvh] rounded-2xl bg-transparent text-white backdrop:bg-neutral-950/80"
+        onClick={e => { if (e.target === panel.current) panel.current.close(); }}
+        onClose={() => setSelected(null)}>
         {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.2 } }}
-            exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
-            onClick={() => setSelected(null)}
-          >
             <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={selected.name}
               initial={{ opacity: 0, scale: 0.5, ...origin }}
               animate={{ opacity: 1, scale: 1, x: 0, y: 0, transition: { type: "spring", stiffness: 380, damping: 32 } }}
-              exit={{ opacity: 0, scale: 0.5, ...origin, transition: { duration: 0.15, ease: [0.7, 0, 0.84, 0] } }}
-              className="bg-surface-1 border rounded-2xl overflow-hidden w-full max-w-xl md:max-w-none md:w-[88vw] shadow-2xl max-h-[90vh] overflow-y-auto"
+              className="bg-surface-1 border rounded-2xl w-full shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain"
               style={{ borderColor: selected.color + "44" }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -342,7 +326,7 @@ export default function Certificates() {
                 style={{ background: "rgb(var(--surface-2))", borderColor: selected.color + "22" }}
               >
                 <TerminalDots />
-                <span className="ml-1 text-xs font-mono text-white/30">certificate_details.json</span>
+                <span className="ml-1 min-w-0 truncate text-xs font-mono text-white/65">certificate_details.json</span>
                 <span
                   className="ml-auto text-[10px] font-mono px-2 py-0.5 rounded border"
                   style={{ color: selected.color, borderColor: selected.color + "44", background: selected.color + "11" }}
@@ -350,9 +334,9 @@ export default function Certificates() {
                   {selected.category}
                 </span>
                 <button
-                  onClick={() => setSelected(null)}
+                  onClick={() => panel.current.close()}
                   aria-label="Close"
-                  className="text-white/30 hover:text-white transition-colors text-base leading-none ml-1 -my-2 -mr-2 w-9 h-9 flex items-center justify-center rounded-full"
+                  className="shrink-0 text-white/75 hover:text-white transition-colors text-base leading-none ml-1 -my-2 -mr-2 w-9 h-9 flex items-center justify-center rounded-full"
                 >
                   ✕
                 </button>
@@ -363,11 +347,15 @@ export default function Certificates() {
               {/* Certificate image */}
               {selected.image ? (
                 <div className="bg-white/5 border-b md:border-b-0 md:border-r border-white/5 md:flex md:items-center md:justify-center md:p-6">
-                  <img
-                    src={selected.image}
-                    alt={selected.name}
-                    className="w-full max-h-64 md:max-h-[74vh] object-contain"
-                  />
+                  <a href={selected.image.replace("/thumbs/", "/")} target="_blank" rel="noopener noreferrer"
+                    aria-label={`Open full-resolution certificate for ${selected.name}`} className="block cursor-zoom-in">
+                    <picture>
+                      <source media="(min-width: 1850px), (min-width: 768px) and (min-resolution: 1.5dppx)"
+                        srcSet={encodeURI(selected.image.replace("/thumbs/", "/"))} />
+                      <img src={selected.image} alt={selected.name} decoding="async"
+                        className="w-full max-h-64 md:max-h-[74vh] object-contain" />
+                    </picture>
+                  </a>
                 </div>
               ) : (
                 <div
@@ -385,45 +373,45 @@ export default function Certificates() {
 
               {/* Modal body */}
               <div className="p-6 md:p-8 md:self-center">
-                <h3 className="font-mono text-lg font-bold mb-5" style={{ color: selected.color }}>
+                <h3 className="font-mono text-lg font-bold mb-5 text-white">
                   {selected.name}
                 </h3>
 
                 {/* JSON-style details */}
                 <div className="bg-surface border border-white/5 rounded-xl p-4 font-mono text-xs leading-7 mb-5">
-                  <p><span className="text-white/25">{"{"}</span></p>
+                  <p><span className="text-white/60">{"{"}</span></p>
                   <p className="pl-5">
                     <span className="text-blue-300">issuer</span>
-                    <span className="text-white/25">: </span>
+                    <span className="text-white/60">: </span>
                     <span className="text-orange-300">"{selected.issuer}"</span>
-                    <span className="text-white/25">,</span>
+                    <span className="text-white/60">,</span>
                   </p>
                   <p className="pl-5">
                     <span className="text-blue-300">year</span>
-                    <span className="text-white/25">: </span>
+                    <span className="text-white/60">: </span>
                     <span className="text-orange-300">"{selected.year}"</span>
-                    <span className="text-white/25">,</span>
+                    <span className="text-white/60">,</span>
                   </p>
                   <p className="pl-5">
                     <span className="text-blue-300">category</span>
-                    <span className="text-white/25">: </span>
+                    <span className="text-white/60">: </span>
                     <span style={{ color: selected.color }}>"{selected.category}"</span>
-                    <span className="text-white/25">,</span>
+                    <span className="text-white/60">,</span>
                   </p>
                   <p className="pl-5">
                     <span className="text-blue-300">skills</span>
-                    <span className="text-white/25">: </span>
-                    <span className="text-green-300">
+                    <span className="text-white/60">: </span>
+                    <span className="text-green-400">
                       [{selected.skills?.map((s) => `"${s}"`).join(", ")}]
                     </span>
                   </p>
-                  <p><span className="text-white/25">{"}"}</span></p>
+                  <p><span className="text-white/60">{"}"}</span></p>
                 </div>
 
                 {/* Skills tags */}
                 {selected.skills?.length > 0 && (
                   <div className="mb-5">
-                    <p className="font-mono text-[11px] text-white/25 mb-2">// skills covered</p>
+                    <p className="font-mono text-[11px] text-white/60 mb-2">// skills covered</p>
                     <div className="flex flex-wrap gap-2">
                       {selected.skills.map((s) => (
                         <span
@@ -450,16 +438,15 @@ export default function Certificates() {
                     $ curl -X GET /verify/certificate →
                   </a>
                 ) : (
-                  <p className="font-mono text-[11px] text-white/15">
+                  <p className="font-mono text-[11px] text-white/60">
                     // no public verify URL available
                   </p>
                 )}
               </div>
               </div>
             </motion.div>
-          </motion.div>
         )}
-      </AnimatePresence>
+      </dialog>
     </section>
   );
 }

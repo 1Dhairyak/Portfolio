@@ -19,6 +19,7 @@ export default function FloatingBg() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     let animId;
     let W = (canvas.width = window.innerWidth);
     let H = (canvas.height = window.innerHeight);
@@ -30,14 +31,14 @@ export default function FloatingBg() {
     // Counts scale with screen area so phones keep desktop's density without desktop's cost.
     const area = W * H;
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
-    const particles = Array.from({ length: clamp(area / 32000, 14, 40) }, () => {
+    const particles = Array.from({ length: clamp(area / 52000, 7, 28) }, () => {
       return {
         x: Math.random() * W,
         y: Math.random() * H,
         text: snippets[Math.floor(Math.random() * snippets.length)],
         speed: 0.15 + Math.random() * 0.3,
-        baseAlpha: 0.08 + Math.random() * 0.18,
-        alpha: 0.08 + Math.random() * 0.18,
+        baseAlpha: 0.035 + Math.random() * 0.06,
+        alpha: 0.035 + Math.random() * 0.06,
         size: 10 + Math.random() * 6,
         w: 0, // cached text width, measured lazily
         drift: (Math.random() - 0.5) * 0.2,
@@ -97,19 +98,29 @@ export default function FloatingBg() {
     }
 
     const root = document.documentElement;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const stage = document.getElementById("home");
+    const introHidden = () => !root.classList.contains("intro-done");
+    let covered = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      covered = entry.isIntersecting && !motion.matches;
+      restart();
+    });
+    // Only the first part of the opening fully obscures the canvas.
+    const start = stage?.querySelector(".stage-start");
+    if (start) observer.observe(start);
+
 
     // Motion is scaled by real elapsed time (k = 1 at 60 fps), so a dropped frame never makes the
     // layer stutter or crawl, and 120/144 Hz screens get the same speed, just smoother.
     let last = performance.now();
     function draw(now = performance.now()) {
-      animId = requestAnimationFrame(draw);
+      if (document.hidden || covered || introHidden() || root.classList.contains("theme-switching")) return;
+      if (!motion.matches) animId = requestAnimationFrame(draw);
+      // Slow drifting code needs less work than the interactive foreground.
+      if (!motion.matches && !dragging && now - last < 31) return;
       const k = Math.min((now - last) / 16.667, 3);
       last = now;
-      // Hold still while the theme burns: this layer sits under the live page snapshot, and redrawing
-      // it would make the browser re-render the whole page every frame of the fire.
-      if (root.classList.contains("theme-switching")) return;
-      if (still && theme === root.dataset.theme) return; // reduced motion: one static frame per theme
       syncTheme();
       ctx.clearRect(0, 0, W, H);
 
@@ -228,7 +239,16 @@ export default function FloatingBg() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
     }
 
-    draw();
+    function restart() {
+      cancelAnimationFrame(animId);
+      last = performance.now() - 32;
+      draw();
+    }
+    const changes = new MutationObserver(restart);
+    changes.observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    motion.addEventListener("change", restart);
+    document.addEventListener("visibilitychange", restart);
+    restart();
 
     // Mouse move — update position
     const onMouseMove = (e) => {
@@ -299,7 +319,8 @@ export default function FloatingBg() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
       lastFont = ""; // resizing resets the context state
-      theme = undefined; // forces a redraw (the reduced-motion still frame was just cleared)
+      theme = undefined;
+      restart();
     };
 
     window.addEventListener("mousemove", onMouseMove);
@@ -312,6 +333,10 @@ export default function FloatingBg() {
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
+      changes.disconnect();
+      motion.removeEventListener("change", restart);
+      document.removeEventListener("visibilitychange", restart);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mousemove", onMouseMoveTrail);
       window.removeEventListener("mousedown", onMouseDown);
@@ -326,7 +351,7 @@ export default function FloatingBg() {
     <canvas
       ref={canvasRef}
       className="fixed inset-0 w-full h-full pointer-events-none z-0"
-      style={{ pointerEvents: "all", cursor: "default" }}
+      aria-hidden="true"
     />
   );
 }

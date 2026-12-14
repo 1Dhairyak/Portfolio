@@ -6,7 +6,7 @@
 // embers. One rAF loop computes the front and feeds the same points to both the clip and the canvas.
 // (Precomputed multi-keyframe clip-path animations hitch in Chrome, so the clip is set per frame.)
 
-const DURATION = 2400; // ms — total burn time
+const DURATION = 1050; // ms — total burn time
 const JAG_MAX = 70; // px, cap on edge raggedness
 const TAU = Math.PI * 2;
 

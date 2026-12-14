@@ -31,8 +31,10 @@ export default function Contact() {
   const time = useIndiaTime();
   const [copied, setCopied] = useState(false);
 
+  const [showEmail, setShowEmail] = useState(false);
   const copyEmail = async () => {
-    try { await navigator.clipboard.writeText(EMAIL); } catch { return; }
+    try { await navigator.clipboard.writeText(EMAIL); } catch { setShowEmail(true); return; }
+    setShowEmail(false);
     setCopied(true);
     setTimeout(() => setCopied(false), 1600);
   };
@@ -83,10 +85,11 @@ export default function Contact() {
                 <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Role opportunity")}`} className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 py-2.5 text-sm font-semibold transition-colors">
                   <FaPlusCircle size={12} /> Hire Me
                 </a>
-                <button onClick={copyEmail} className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 py-2.5 text-sm font-semibold transition-colors cursor-pointer">
+                <button aria-live="polite" onClick={copyEmail} className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 py-2.5 text-sm font-semibold transition-colors cursor-pointer">
                   <FaRegCopy size={12} /> {copied ? "Copied!" : "Copy Email"}
                 </button>
               </div>
+              {showEmail && <p role="status" className="mt-3 text-sm break-all select-all">{EMAIL}</p>}
             </div>
             <div className="contact-tab -mt-3 pt-5 pb-2.5 rounded-b-2xl text-center text-xs flex items-center justify-center gap-1.5">
               <FaBolt size={10} /> Currently shipping client sites @ GigaCore
@@ -117,7 +120,7 @@ export default function Contact() {
             </label>
             <div className="sm:col-span-2">
               <button type="submit" className="contact-send inline-flex items-center gap-2 rounded-lg px-8 py-3.5 text-sm font-semibold cursor-pointer transition-colors">
-                Send message <span aria-hidden="true">→</span>
+                Open email draft <span aria-hidden="true">→</span>
               </button>
             </div>
           </form>

@@ -49,7 +49,7 @@
   {
     id: 5,
     title: "BallKnowledge",
-    description: "Sports trivia knowledge app with clean UI and real-time Q&A flow.",
+    description: "Football analytics app with match results, league tables, top scorers and a match predictor.",
     tags: ["React", "Vite"],
     demo: "https://ball-knowledge-sd9j.vercel.app",
     video: "https://www.youtube.com/watch?v=Q7FNpUxqWXI",

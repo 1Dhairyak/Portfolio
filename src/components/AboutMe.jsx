@@ -3,7 +3,7 @@ import { skills } from "../data/skills";
 
 export default function AboutMe() {
   return (
-    <section id="about" className="cv-auto relative z-10 py-24 px-8">
+    <section id="about" className="relative z-10 py-24 px-8">
       <div className="max-w-[90vw] mx-auto">
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center text-4xl font-bold text-white mb-16 font-sans tracking-wide">
           About <span className="text-accent">Me</span>
@@ -34,11 +34,11 @@ export default function AboutMe() {
                 </div>
               ))}
             </div>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }} className="arrow-btn inline-flex items-center gap-2 mt-8 border border-accent text-accent px-6 py-2.5 rounded-full font-mono text-sm hover:bg-accent-fill hover:text-on-accent transition-colors duration-200">
-              Read More →
+            <a href="#contact" onClick={(e) => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "auto" }); }} className="arrow-btn inline-flex items-center gap-2 mt-8 border border-accent text-accent px-6 py-2.5 rounded-full font-mono text-sm hover:bg-accent-fill hover:text-on-accent transition-colors duration-200">
+              Get in touch →
             </a>
           </motion.div>
-          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <p className="text-accent font-mono font-semibold mb-5">Skills</p>
             {Object.entries(skills).map(([category, items]) => (
               <div key={category} className="mb-6">
@@ -47,7 +47,7 @@ export default function AboutMe() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {items.map((skill) => (
-                    <motion.span key={skill.name} whileHover={{ scale: 1.12 }} transition={{ type: "spring", stiffness: 500, damping: 30 }} style={{ willChange: "transform" }} className="flex items-center gap-1.5 bg-white/5 border border-white/10 text-white/70 text-xs px-3 py-1.5 rounded-full font-mono hover:border-accent hover:text-accent hover:bg-accent-fill/10 hover:shadow-[0_0_14px_rgba(0,255,157,0.35)] transition-colors duration-150 cursor-default origin-center">
+                    <motion.span key={skill.name} whileHover={{ scale: 1.045 }} transition={{ type: "spring", stiffness: 500, damping: 30 }} className="flex items-center gap-1.5 bg-white/5 border border-white/10 text-white/70 text-xs px-3 py-1.5 rounded-full font-mono hover:border-accent hover:text-accent hover:bg-accent-fill/10 hover:shadow-[0_0_14px_rgba(0,255,157,0.35)] transition-colors duration-150 cursor-default origin-center">
                       <span>{skill.icon}</span>{skill.name}
                     </motion.span>
                   ))}
