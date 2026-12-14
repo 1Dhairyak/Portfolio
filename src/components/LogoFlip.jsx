@@ -1,3 +1,4 @@
+import LogoMark from "./LogoMark";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion } from "framer-motion";
 
@@ -19,6 +20,7 @@ export default function LogoFlip() {
   // wheel ticks arrive as jumps; the spring turns them into a glide
   const p = useSpring(scrollYProgress, { stiffness: 320, damping: 36, restDelta: 0.0005 });
 
+  const lightGlow = useTransform(p, [0, 0.5], [1, 0.1]);
   const markOpacity = useTransform(p, [0.24, 0.78], [1, 0]);
   const roleOpacity = useTransform(p, [0, 0.12], [1, 0]);
   const accent = useTransform(p, [0.24, 0.78], [0, 1]); // the face takes on the hero D's color
@@ -31,18 +33,23 @@ export default function LogoFlip() {
   });
 
   // Per frame: move/scale the resting D onto the hero's D by t (0 = centered, 1 = on target).
+  // All reads happen before any write, so the browser never has to re-run layout mid-frame.
+  const handoff = useRef(null);
   const place = (v) => {
     const wrap = fly.current;
     const target = document.getElementById("hero-d");
     if (!wrap || !ghost.current || !target) return;
-    const done = v >= 0.999;
-    target.style.opacity = done ? "1" : "0";
-    wrap.style.opacity = done ? "0" : "";
-    const t = ease(clamp01(v));
     const L = ghost.current.getBoundingClientRect();
     const T = target.getBoundingClientRect();
+    const t = ease(clamp01(v));
     const s = 1 + (T.height / L.height - 1) * t;
-    wrap.style.transform = `translate(${(T.left - L.left) * t}px, ${(T.top - L.top) * t}px) scale(${s})`;
+    wrap.style.transform = `translate3d(${(T.left - L.left) * t}px, ${(T.top - L.top) * t}px, 0) scale(${s})`;
+    const done = v >= 0.999;
+    if (handoff.current !== done) { // only touch opacity when the hand-off actually flips
+      handoff.current = done;
+      target.style.opacity = done ? "1" : "0";
+      wrap.style.opacity = done ? "0" : "";
+    }
   };
   useMotionValueEvent(p, "change", (v) => !reduce && place(v));
 
@@ -75,7 +82,7 @@ export default function LogoFlip() {
     <section ref={ref} id="home" className="relative h-[200vh]">
       {/* background: under the hero */}
       <div className="absolute inset-0">
-        <motion.div className="flip-stage sticky top-0 h-screen" style={{ maskImage: mask, WebkitMaskImage: mask }} />
+        <motion.div className="flip-stage sticky top-0 h-screen" style={{ "--light-glow": lightGlow, maskImage: mask, WebkitMaskImage: mask }} />
       </div>
 
       {/* foreground: over the hero, never catches clicks */}
@@ -84,22 +91,7 @@ export default function LogoFlip() {
           <div aria-hidden="true" className={`relative ${LOGO}`}>
             <span ref={ghost} className="invisible block">D</span>
             <div ref={fly} className="absolute inset-0 origin-top-left">
-              <motion.svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full"
-                style={{ opacity: markOpacity }}>
-                <defs>
-                  <linearGradient id="ribbon" x2="0.8" y2="1">
-                    <stop stopColor="#efffff" />
-                    <stop offset=".42" stopColor="currentColor" />
-                    <stop offset="1" stopColor="var(--flip-side)" />
-                  </linearGradient>
-                </defs>
-                <g style={{ color: "var(--mark)" }}>
-                  <path fill="url(#ribbon)" d="M39 35H201a165 165 0 0 1 0 330H39l64-76h98a89 89 0 0 0 0-178h-98Z" />
-                  <path fill="currentColor" d="M39 60l76 90v99l-76 90Z" />
-                  <path fill="url(#ribbon)" d="M131 159l51 41-51 41 24-41Z" />
-                  <path fill="none" stroke="currentColor" strokeWidth="3" d="M135 127h66a73 73 0 0 1 0 146h-66" />
-                </g>
-              </motion.svg>
+              <LogoMark className="absolute inset-0 w-full h-full" style={{ opacity: markOpacity }} />
               <motion.span className="block text-accent" style={{ opacity: accent }}>D</motion.span>
             </div>
           </div>

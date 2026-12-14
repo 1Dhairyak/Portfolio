@@ -29,7 +29,6 @@ function TerminalDots({ small = false }) {
 export default function Certificates() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selected, setSelected] = useState(null);
-  const [hoveredCard, setHoveredCard] = useState(null);
   // where the clicked card sits relative to the screen center: the modal grows out of it and shrinks back into it
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const open = (cert, el) => {
@@ -211,13 +210,8 @@ export default function Certificates() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9, y: -10 }}
                 transition={{ delay: Math.min(i, 7) * 0.04, duration: 0.35, type: "spring", stiffness: 200 }}
-                className="shrink-0 w-[82%] snap-center sm:w-auto bg-surface-1 border rounded-xl overflow-hidden cursor-pointer group transition-[border-color,box-shadow] duration-300"
-                style={{
-                  borderColor: hoveredCard === cert.name ? cert.color + "55" : "rgb(var(--fg) / 0.08)",
-                  boxShadow: hoveredCard === cert.name ? `0 0 24px ${cert.color}18` : "none",
-                }}
-                onMouseEnter={() => setHoveredCard(cert.name)}
-                onMouseLeave={() => setHoveredCard(null)}
+                className="cert-card shrink-0 w-[82%] snap-center sm:w-auto bg-surface-1 border rounded-xl overflow-hidden cursor-pointer group transition-[border-color,box-shadow] duration-300"
+                style={{ "--c": cert.color }}
                 role="button"
                 tabIndex={0}
                 aria-label={`${cert.name}: show details`}
@@ -265,22 +259,17 @@ export default function Certificates() {
                   {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-surface-1 via-transparent to-transparent" />
                   {/* Hover "click to expand" hint */}
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: hoveredCard === cert.name ? 1 : 0 }}
-                    className="absolute inset-0 flex items-center justify-center bg-black/50"
-                  >
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <span className="font-mono text-xs text-accent border border-accent/30 px-3 py-1.5 rounded-lg bg-black/40">
                       $ cat details →
                     </span>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Card body */}
                 <div className="p-4">
                   <h3
-                    className="font-mono text-sm font-semibold leading-snug mb-2 transition-colors duration-200"
-                    style={{ color: hoveredCard === cert.name ? cert.color : "rgb(var(--fg) / 0.85)" }}
+                    className="cert-title font-mono text-sm font-semibold leading-snug mb-2 transition-colors duration-200"
                   >
                     {cert.name}
                   </h3>
@@ -333,7 +322,7 @@ export default function Certificates() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.2 } }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
             onClick={() => setSelected(null)}
           >
             <motion.div
@@ -343,7 +332,7 @@ export default function Certificates() {
               initial={{ opacity: 0, scale: 0.5, ...origin }}
               animate={{ opacity: 1, scale: 1, x: 0, y: 0, transition: { type: "spring", stiffness: 380, damping: 32 } }}
               exit={{ opacity: 0, scale: 0.5, ...origin, transition: { duration: 0.15, ease: [0.7, 0, 0.84, 0] } }}
-              className="bg-surface-1 border rounded-2xl overflow-hidden max-w-xl w-full shadow-2xl max-h-[90vh] overflow-y-auto"
+              className="bg-surface-1 border rounded-2xl overflow-hidden w-full max-w-xl md:max-w-none md:w-[88vw] shadow-2xl max-h-[90vh] overflow-y-auto"
               style={{ borderColor: selected.color + "44" }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -369,18 +358,20 @@ export default function Certificates() {
                 </button>
               </div>
 
+              {/* Side by side on desktop: certificate left, details right. Stacked on phones. */}
+              <div className="md:grid md:grid-cols-[3fr_2fr] md:items-stretch">
               {/* Certificate image */}
               {selected.image ? (
-                <div className="bg-white/5 border-b border-white/5">
+                <div className="bg-white/5 border-b md:border-b-0 md:border-r border-white/5 md:flex md:items-center md:justify-center md:p-6">
                   <img
                     src={selected.image}
                     alt={selected.name}
-                    className="w-full max-h-64 object-contain"
+                    className="w-full max-h-64 md:max-h-[74vh] object-contain"
                   />
                 </div>
               ) : (
                 <div
-                  className="h-32 flex items-center justify-center border-b border-white/5"
+                  className="h-32 md:h-auto flex items-center justify-center border-b md:border-b-0 md:border-r border-white/5"
                   style={{ background: selected.color + "08" }}
                 >
                   <div
@@ -393,7 +384,7 @@ export default function Certificates() {
               )}
 
               {/* Modal body */}
-              <div className="p-6">
+              <div className="p-6 md:p-8 md:self-center">
                 <h3 className="font-mono text-lg font-bold mb-5" style={{ color: selected.color }}>
                   {selected.name}
                 </h3>
@@ -463,6 +454,7 @@ export default function Certificates() {
                     // no public verify URL available
                   </p>
                 )}
+              </div>
               </div>
             </motion.div>
           </motion.div>

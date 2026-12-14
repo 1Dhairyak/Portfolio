@@ -99,8 +99,13 @@ export default function FloatingBg() {
     const root = document.documentElement;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function draw() {
+    // Motion is scaled by real elapsed time (k = 1 at 60 fps), so a dropped frame never makes the
+    // layer stutter or crawl, and 120/144 Hz screens get the same speed, just smoother.
+    let last = performance.now();
+    function draw(now = performance.now()) {
       animId = requestAnimationFrame(draw);
+      const k = Math.min((now - last) / 16.667, 3);
+      last = now;
       // Hold still while the theme burns: this layer sits under the live page snapshot, and redrawing
       // it would make the browser re-render the whole page every frame of the fire.
       if (root.classList.contains("theme-switching")) return;
@@ -110,8 +115,8 @@ export default function FloatingBg() {
 
       // Network dots
       for (const d of dots) {
-        d.x += d.vx;
-        d.y += d.vy;
+        d.x += d.vx * k;
+        d.y += d.vy * k;
         if (d.x < 0 || d.x > W) d.vx *= -1;
         if (d.y < 0 || d.y > H) d.vy *= -1;
       }
@@ -158,11 +163,11 @@ export default function FloatingBg() {
           p.alpha = Math.min(p.baseAlpha * 3.5, 0.9);
         } else if (p.thrown) {
           // Physics after throw
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.97;
-          p.vy *= 0.97;
-          p.vy += p.speed * 0.05; // gentle downward drift
+          p.x += p.vx * k;
+          p.y += p.vy * k;
+          p.vx *= 0.97 ** k;
+          p.vy *= 0.97 ** k;
+          p.vy += p.speed * 0.05 * k; // gentle downward drift
 
           // Edge bounce
           const tw = getTextWidth(p);
@@ -181,8 +186,8 @@ export default function FloatingBg() {
           p.alpha = p.baseAlpha;
         } else {
           // Normal float + shy effect from mouse
-          p.y -= p.speed;
-          p.x += p.drift;
+          p.y -= p.speed * k;
+          p.x += p.drift * k;
 
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
@@ -191,17 +196,17 @@ export default function FloatingBg() {
 
           if (dist < SHY_RADIUS && dist > 0) {
             const force = (1 - dist / SHY_RADIUS) * 2.8;
-            p.pushX += (dx / dist) * force;
-            p.pushY += (dy / dist) * force;
+            p.pushX += (dx / dist) * force * k;
+            p.pushY += (dy / dist) * force * k;
             p.alpha = Math.min(p.baseAlpha * 4, 0.85);
           } else {
-            p.alpha += (p.baseAlpha - p.alpha) * 0.06;
+            p.alpha += (p.baseAlpha - p.alpha) * Math.min(0.06 * k, 1);
           }
 
-          p.pushX *= 0.88;
-          p.pushY *= 0.88;
-          p.x += p.pushX;
-          p.y += p.pushY;
+          p.pushX *= 0.88 ** k;
+          p.pushY *= 0.88 ** k;
+          p.x += p.pushX * k;
+          p.y += p.pushY * k;
 
           if (p.y < -20) {
             p.y = H + 20;
@@ -213,18 +218,12 @@ export default function FloatingBg() {
           }
         }
 
-        const glowing = !p.thrown && Math.sqrt((p.x - mouse.x) ** 2 + (p.y - mouse.y) ** 2) < 120;
-        if (glowing || dragging === p) {
-          ctx.shadowColor = `rgb(${accent})`;
-          ctx.shadowBlur = dragging === p ? 20 : 10;
-        } else {
-          ctx.shadowBlur = 0;
-        }
+        // Near the cursor a snippet just brightens (alpha above). Canvas shadowBlur glows were the
+        // most expensive thing drawn here, every frame, so they are gone.
         const s = p.size / FONT_PX;
         ctx.setTransform(s, 0, 0, s, p.x, p.y);
         ctx.fillStyle = `rgb(${accent} / ${p.alpha})`;
         ctx.fillText(p.text, 0, 0);
-        ctx.shadowBlur = 0;
       });
       ctx.setTransform(1, 0, 0, 1, 0, 0);
     }
