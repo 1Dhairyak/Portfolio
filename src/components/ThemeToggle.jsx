@@ -21,8 +21,12 @@ export default function ThemeToggle() {
     observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     // Pre-compile the fire while the page is idle so the first switch is as smooth as the rest
     const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500));
-    idle(warmUpBurn, { timeout: 4000 });
-    return () => observer.disconnect();
+    const job = !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? idle(warmUpBurn, { timeout: 4000 }) : null;
+    return () => {
+      observer.disconnect();
+      if (job !== null) (window.cancelIdleCallback || clearTimeout)(job);
+    };
   }, []);
 
   // The old page burns away from the button, revealing the new theme.

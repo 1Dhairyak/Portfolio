@@ -1,103 +1,59 @@
 import { useRef } from "react";
-import { WordDrum } from "./TextFx";
-import { motion, useAnimationFrame, useScroll, useInView, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { FaServer, FaMicrochip, FaCode, FaDatabase, FaCloud, FaVial } from "react-icons/fa";
 import { skills } from "../data/skills";
 
-// One card per skill category (shown twice to fill the ring): a label, one huge word, the first few tools.
-const WORDS = { "Back-End": "Spring", "AI & Automation": "Agents", "Front-End": "React", Database: "Postgres", "Cloud / DevOps": "Docker", Testing: "Tests" };
-const CARDS = [...Object.entries(skills), ...Object.entries(skills)];
-const STEP = 360 / CARDS.length;
-const P = 380; // perspective (px): the viewer stands at the ring's center...
-const R = 507; // ...with the cards on a ring this far away, so the near-side cards loom large
-const SHOW = 72; // cards further round than this are past the viewer's shoulder
+const categories = Object.entries(skills);
+const icons = [FaServer, FaMicrochip, FaCode, FaDatabase, FaCloud, FaVial];
+const words = ["Spring", "Agents", "React", "Postgres", "Docker", "Testing"];
 
-const TURN = 330; // degrees the ring turns across the pinned stretch: almost one full lap
-const EDGE = 10; // degrees over which a card fades in/out at the cutoff, instead of popping
+function SkillCard({ category: [label, tools], index, position, reduced }) {
+  const Icon = icons[index];
+  // A single continuous position drives the fan. Each category crosses the center once.
+  const offset = useTransform(position, value => index - value);
+  const x = useTransform(offset, d => `${d * 104}%`);
+  const y = useTransform(offset, d => 20 * Math.min(3, Math.abs(d)) ** 1.45);
+  const rotate = useTransform(offset, d => d * 5);
+  const scale = useTransform(offset, [-2, 0, 2], [0.77, 1, 0.77]);
+  const opacity = useTransform(offset, [-2.5, -1, 0, 1, 2.5], [0, 0.68, 1, 0.68, 0]);
+  return (
+    <motion.li className="skill-sheet" style={reduced ? undefined : { x, y, rotate, scale, opacity }}>
+      <div className="flex items-center justify-between">
+        <Icon className="text-accent text-2xl" aria-hidden="true" />
+        <span className="font-mono text-xs text-white/60">0{index + 1} / 0{categories.length}</span>
+      </div>
+      <h3 className="mt-7 font-mono text-xs text-white/75">{label}</h3>
+      <p className="font-extrabold tracking-tighter text-accent text-[2.7rem] leading-tight">{words[index]}</p>
+      <div className="flex flex-wrap gap-1.5 mt-auto pt-4">
+        {tools.slice(0, 4).map(tool => (
+          <span key={tool.name} className="font-mono text-[11px] bg-white/5 text-white/80 px-2 py-1 rounded">{tool.name}</span>
+        ))}
+      </div>
+    </motion.li>
+  );
+}
 
-// "The Skills Deck": cards on the inside of a ring around you. The section pins for 3.5 screens of
-// scrolling while the scroll turns the ring, then lets the page move on to Experience.
 export default function SkillsDeck() {
   const section = useRef(null);
-  const cards = useRef([]);
-  const turn = useRef(null); // eased ring angle; null = not placed yet
-  const reduce = useReducedMotion();
-  const inView = useInView(section, { margin: "200px" });
+  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
-
-  // per-frame transforms written straight to the cards (12 elements, no React re-render)
-  useAnimationFrame((_, dt) => {
-    if (!inView && turn.current !== null) return;
-    const target = reduce ? 0 : scrollYProgress.get() * TURN;
-    // ease toward the scroll's angle: wheel ticks jump, the ring glides
-    const prev = turn.current;
-    turn.current = prev === null ? target : prev + (target - prev) * (1 - Math.exp(-dt / 140));
-    if (prev !== null && Math.abs(turn.current - prev) < 0.001) return; // settled: nothing to repaint
-    cards.current.forEach((el, i) => {
-      if (!el) return;
-      const a = ((((i * STEP - turn.current) % 360) + 540) % 360) - 180; // angle from straight ahead, in [-180, 180)
-      const o = Math.min(1, Math.max(0, (SHOW - Math.abs(a)) / EDGE));
-      el.style.opacity = o;
-      el.style.visibility = o > 0 ? "visible" : "hidden";
-      if (o > 0) el.style.transform = `translateZ(${P}px) rotateY(${a}deg) translateZ(${-R}px)`;
-    });
-  });
-
-  const toContact = (e) => {
-    e.preventDefault();
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
+  // Keep a whole card centered when the visitor stops between two categories.
+  const target = useTransform(scrollYProgress, progress => Math.round(progress * (categories.length - 1)));
+  const position = useSpring(target, { stiffness: 235, damping: 30, restDelta: 0.001 });
   return (
-    <section ref={section} className={`relative z-10 ${reduce ? "" : "h-[450vh]"}`}>
-      <div className={`${reduce ? "" : "sticky top-0 h-screen"} overflow-hidden flex flex-col pt-24`}>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="relative z-10 flex flex-col items-center text-center px-6"
-      >
-        <h2 className="font-sans font-extrabold tracking-tighter text-white text-5xl md:text-6xl">
+    <section id="skills" ref={section} aria-labelledby="skills-title" className={`skill-deck relative z-10 ${reduced ? "is-static" : ""}`}>
+      <div className="deck-inner text-center">
+        <h2 id="skills-title" className="font-extrabold tracking-tighter text-4xl sm:text-6xl">
           The Skills Deck<span className="text-accent">.</span>
         </h2>
-        <p className="mt-4 text-white/50 font-sans text-sm md:text-base">Backend, AI, front-end, data, cloud and the testing that holds it together.</p>
-        <p className="mt-9 mb-3 text-white font-sans font-bold text-xl md:text-2xl">
-          I build <WordDrum words={["backends", "AI agents", "front-ends", "data pipelines", "cloud infra", "test suites"]} />
-        </p>
-        <a
-          href="#contact"
-          onClick={toContact}
-          className="arrow-btn mt-6 inline-flex items-center gap-3 pl-1.5 pr-6 py-1.5 rounded-xl bg-[#26262b] text-[#ffffff] font-sans font-bold border-2 border-[#111111] shadow-lg"
-        >
-          <span className="w-10 h-10 rounded-lg bg-accent-fill grid place-items-center">
-            <span className="arrow-ico block w-[26px] h-[14px] bg-on-accent" />
-          </span>
-          Work with me
-        </a>
-      </motion.div>
-
-      <div className="relative flex-1 min-h-[420px] md:min-h-[460px] -mt-6 overflow-hidden" aria-label="Skill categories">
-        <div className="absolute inset-0 origin-center scale-[0.6] sm:scale-[0.8] lg:scale-100" style={{ perspective: P }}>
-          {CARDS.map(([label, items], i) => (
-            <div
-              key={i}
-              ref={(el) => (cards.current[i] = el)}
-              aria-hidden={i >= CARDS.length / 2 ? "true" : undefined}
-              className="absolute left-1/2 top-1/2 -ml-[110px] -mt-[150px] w-[220px] h-[300px] rounded-2xl bg-[#1f1f1f] p-5 flex flex-col overflow-hidden shadow-2xl"
-              style={{ visibility: "hidden", backfaceVisibility: "hidden" }}
-            >
-              <span className="text-[#ffffff] font-sans font-bold text-lg tracking-tight leading-none">{label}</span>
-              <span className="mt-2 font-sans font-extrabold tracking-tighter leading-[0.82] text-[64px] break-all text-accent">{WORDS[label] ?? label}</span>
-              <span className="mt-auto flex flex-wrap gap-1">
-                {items.slice(0, 4).map((s) => (
-                  <span key={s.name} className="text-[10px] font-mono text-[#ffffffaa] bg-[#ffffff12] rounded px-1.5 py-0.5">
-                    {s.icon} {s.name}
-                  </span>
-                ))}
-              </span>
-            </div>
+        <ul className="deck-cards">
+          {categories.map((category, index) => (
+            <SkillCard key={category[0]} {...{ category, index, position, reduced }} />
           ))}
-        </div>
-      </div>
+        </ul>
+        <a className="arrow-btn inline-flex items-center gap-4 bg-accent-fill text-on-accent px-6 py-3 rounded-full font-mono text-sm font-bold" href="#contact">
+          Work with me <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );
